@@ -62,6 +62,9 @@
     background: linear-gradient(#ffffff, #d5dde7);
     box-shadow: 0 14px 22px rgba(0,0,0,.4);
   }
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .btn-ghost { border-color: var(--line); color: var(--blue-l); }
+  .dwg-actions { display: flex; gap: 18px; flex-wrap: wrap; }
   .hero-caption { color: var(--blue-l); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transition: opacity 1.2s ease 1.2s; min-height: 1em; }
   .hero.is-open .hero-caption { opacity: 1; }
 
@@ -120,12 +123,15 @@
   .win .hg { width: calc(var(--mm) * 14); height: calc(var(--mm) * 95); border-radius: calc(var(--mm) * 7); }
 
   /* EVROPEN himoya plyonkasi — romning yuqori 1/3 qismidagi profillarda */
-  .win .film { position: absolute; left: 0; top: 0; width: 100%; overflow: hidden; pointer-events: none; z-index: 2; }
+  .win .film { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; transition: opacity .8s ease; }
+  .win.nofilm .film { opacity: 0; }
   .win .sash .film { z-index: 3; }
   .win .fp { position: absolute; background-color: #2626c9; }
   .win .fp.fh { background-image: var(--film-h); background-size: auto 100%; background-repeat: repeat-x; }
   .win .fp.fv { background-image: var(--film-v); background-size: 100% auto; background-repeat: repeat-y; }
-  .win .curl { position: absolute; z-index: 2; background: linear-gradient(135deg, #3a3d44, #15171b 60%, #2b2e34); filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+  .win .fp.fb { background-image: var(--film-b); background-size: auto 100%; background-repeat: repeat-x; background-position: right top; }
+  /* plyonka qirrasi: profilning ichki cheti ozgina ko'rinib turadi */
+  .win .fp::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
   /* bulut va qushlar */
   .cloud { animation: cloud 38s linear infinite; }
   .cloud.c2 { animation-duration: 55s; animation-delay: -20s; }
@@ -215,7 +221,10 @@
     <div class="sill"></div>
   </div>
   <div class="hero-caption">Toza havo · keng manzara · EVROPEN</div>
-  <button class="btn" id="heroToggle">Romni ochish</button>
+  <div class="hero-btns">
+    <button class="btn" id="heroToggle">Romni ochish</button>
+    <button class="btn btn-ghost" id="heroFilm">🎨 Rangni ko'rish</button>
+  </div>
 </section>
 
 <!-- ================= FASONLAR KATALOGI ================= -->
@@ -234,7 +243,10 @@
         <div class="dim-h"><span id="dimH">1500 mm</span></div>
       </div>
       <div class="dim-w"><span id="dimW">2000 mm</span></div>
-      <button class="mini-btn" id="catToggle">Tabaqalarni ochib ko'rish</button>
+      <div class="dwg-actions">
+        <button class="mini-btn" id="catToggle">Tabaqalarni ochib ko'rish</button>
+        <button class="mini-btn" id="catFilm">🎨 Rangni ko'rish</button>
+      </div>
     </div>
 
     <div class="opt"><label>Bo'yi</label><div class="chips" id="optH"></div></div>
@@ -350,7 +362,7 @@
   </svg>`;
 
   // ---------------- EVROPEN himoya plyonkasi (rasm va videodagidek) ----------------
-  function filmTile(vertical) {
+  function filmTile(mode) {
     const W = 360, Hh = 60, blue = '#2626c9';
     const bits = '110101101011011100101110110110011011101001';
     let qr = '';
@@ -372,20 +384,24 @@
       <g fill='${blue}' opacity='.7'><rect x='205' y='18' width='22' height='2'/><rect x='205' y='23' width='19' height='2'/><rect x='205' y='28' width='22' height='2'/><rect x='205' y='33' width='16' height='2'/><rect x='205' y='38' width='20' height='2'/></g>
       <g fill='${blue}' opacity='.85'>${qr}</g>
       <g fill='${blue}' opacity='.75'>${stars}</g>`;
-    const svg = vertical
+    const svg = mode === 'v'
       ? `<svg xmlns='http://www.w3.org/2000/svg' width='${Hh}' height='${W}' viewBox='0 0 ${Hh} ${W}'><g transform='translate(0 ${W}) rotate(-90)'>${inner}</g></svg>`
+      : mode === 'b'   // pastki ramada yozuv teskari (rasmlardagidek)
+      ? `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${Hh}' viewBox='0 0 ${W} ${Hh}'><g transform='rotate(180 ${W / 2} ${Hh / 2})'>${inner}</g></svg>`
       : `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${Hh}' viewBox='0 0 ${W} ${Hh}'>${inner}</svg>`;
     return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
   }
-  document.documentElement.style.setProperty('--film-h', filmTile(false));
-  document.documentElement.style.setProperty('--film-v', filmTile(true));
+  document.documentElement.style.setProperty('--film-h', filmTile('h'));
+  document.documentElement.style.setProperty('--film-v', filmTile('v'));
+  document.documentElement.style.setProperty('--film-b', filmTile('b'));
 
   // ---------------- 7 ko'z rom chizmasi ----------------
   // Chizma: yuqorida 3 ta qotirilgan ko'z (400 mm), pastda C1 (chapdan ochiladi), F4, F5, C2 (o'ngdan ochiladi)
   function renderWindow(el, W, H, colorKey) {
     const c = COLORS[colorKey];
     const wasOpen = el.classList.contains('open');
-    el.className = 'win' + (c.grain ? ' grain' : '') + (wasOpen ? ' open' : '');
+    const noFilm = el.classList.contains('nofilm');
+    el.className = 'win' + (c.grain ? ' grain' : '') + (wasOpen ? ' open' : '') + (noFilm ? ' nofilm' : '');
     el.style.aspectRatio = W + ' / ' + H;
     el.style.setProperty('--f', c.f);
     el.style.setProperty('--fd', c.fd);
@@ -394,7 +410,6 @@
 
     // mm: rama, impost, yuqori qator, tabaqa profili, shtapik, tabaqaning ramaga chiqishi
     const F = 64, B = 70, T = 400, S = 62, BEAD = 18, OV = 8;
-    const CUT = H / 3; // plyonka romning yuqori 1/3 qismida
 
     // PW×PH o'lchamli ota-elementga nisbatan foizlarda joylash
     const pos = (x, y, w, h, PW, PH) => `left:${x / PW * 100}%;top:${y / PH * 100}%;width:${w / PW * 100}%;height:${h / PH * 100}%;`;
@@ -407,15 +422,12 @@
     ];
     const pieceHtml = (p, PW, PH, extra = '') =>
       `<div class="pc ${p.s}${extra}" style="${pos(p.x, p.y, p.w, p.h, PW, PH)}${p.clip ? 'clip-path:' + p.clip + ';' : ''}"></div>`;
-    // Plyonka qatlami: bo'laklarning "cut" chizig'idan yuqoridagi qismi
-    const filmHtml = (pieces, PW, PH, cut) => {
-      if (cut <= 0) return '';
-      const ch = Math.min(cut, PH);
-      let f = `<div class="film" style="height:${ch / PH * 100}%">`;
+    // EVROPEN plyonkasi: rama, impost va tabaqa profillarining hammasida (shtapiksiz)
+    const filmHtml = (pieces, PW, PH) => {
+      let f = `<div class="film">`;
       pieces.forEach(p => {
-        if (p.y >= ch) return;
-        const horiz = p.s === 't' || p.s === 'b' || p.s === 'ih';
-        f += `<div class="fp ${horiz ? 'fh' : 'fv'}" style="${pos(p.x, p.y, p.w, p.h, PW, ch)}${p.clip ? 'clip-path:' + p.clip + ';' : ''}"></div>`;
+        const cls = p.s === 'b' ? 'fb' : (p.s === 't' || p.s === 'ih') ? 'fh' : 'fv';
+        f += `<div class="fp ${cls}" style="${pos(p.x, p.y, p.w, p.h, PW, PH)}${p.clip ? 'clip-path:' + p.clip + ';' : ''}"></div>`;
       });
       return f + '</div>';
     };
@@ -442,7 +454,7 @@
       pcs.forEach(p => { s += pieceHtml(p, w, h); });
       miterRect(S, S, w - 2 * S, h - 2 * S, BEAD).forEach(p => { s += pieceHtml(p, w, h, ' bd'); });
       s += `<div class="glass" style="${pos(S + BEAD, S + BEAD, w - 2 * S - 2 * BEAD, h - 2 * S - 2 * BEAD, w, h)}"></div>`;
-      s += filmHtml(pcs, w, h, CUT - y);
+      s += filmHtml(pcs, w, h);
       const hx = side === 'l' ? w - S / 2 : S / 2;   // dastak — ochiladigan tomonda
       s += `<div class="hb" style="${pos(hx - 14, h / 2 - 38, 28, 76, w, h)}"></div>`;
       s += `<div class="hl" style="${pos(hx - 8.5, h / 2 - 8, 17, 135, w, h)}"></div>`;
@@ -468,10 +480,8 @@
       else fixed(x0, y0, x1 - x0, h);
     }
 
-    // Rama va impostlardagi plyonka + chetlarda ko'chirilgan (buklangan) uchi
-    html += filmHtml(framePieces, W, H, CUT);
-    html += `<div class="curl" style="${pos(0, CUT, F, F * 0.9, W, H)}clip-path:polygon(0 0,100% 0,0 100%);"></div>`;
-    html += `<div class="curl" style="${pos(W - F, CUT, F, F * 0.9, W, H)}clip-path:polygon(0 0,100% 0,100% 100%);"></div>`;
+    // Rama va impostlardagi plyonka
+    html += filmHtml(framePieces, W, H);
     el.innerHTML = html;
   }
 
@@ -489,6 +499,14 @@
   heroWin.addEventListener('click', () => setHeroOpen(!heroWin.classList.contains('open')));
   setTimeout(() => setHeroOpen(true), 1200);
 
+  // ---------------- "Rangni ko'rish": plyonkani olib tashlash / qaytarish ----------------
+  function setFilm(win, btn, on) {
+    win.classList.toggle('nofilm', !on);
+    btn.textContent = on ? "🎨 Rangni ko'rish" : '🏷 EVROPEN plyonkasi';
+  }
+  const heroFilmBtn = document.getElementById('heroFilm');
+  heroFilmBtn.addEventListener('click', () => setFilm(heroWin, heroFilmBtn, heroWin.classList.contains('nofilm')));
+
   // ---------------- Katalog: 7 ko'z rom ----------------
   const state = { H: 1500, W: 2000, color: 'oq', qty: 1 };
   const catWin = document.getElementById('catWin');
@@ -501,7 +519,12 @@
       b.className = 'chip' + (state[key] === v ? ' active' : '');
       if (key === 'color') b.innerHTML = `<span class="sw" style="background:${COLORS[v].sw}"></span>${COLORS[v].name}`;
       else b.textContent = label(v);
-      b.addEventListener('click', () => { state[key] = v; update(); });
+      b.addEventListener('click', () => {
+        state[key] = v;
+        // rang tanlanganda plyonka olib tashlanadi — profilning asl rangi ko'rinadi
+        if (key === 'color') setFilm(catWin, document.getElementById('catFilm'), false);
+        update();
+      });
       box.appendChild(b);
     });
   }
@@ -546,6 +569,8 @@
     catBtn.textContent = open ? 'Tabaqalarni yopish' : "Tabaqalarni ochib ko'rish";
   };
   catBtn.addEventListener('click', toggleCat);
+  const catFilmBtn = document.getElementById('catFilm');
+  catFilmBtn.addEventListener('click', () => setFilm(catWin, catFilmBtn, catWin.classList.contains('nofilm')));
   catWin.addEventListener('click', toggleCat);
   update();
 
