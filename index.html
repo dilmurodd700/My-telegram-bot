@@ -1,326 +1,505 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EVROPEN — Premium Deraza Romlari</title>
-    <!-- Telegram Web App SDK -->
-    <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- Google Fonts: Cartier uslubidagi klassik va zamonaviy shriftlar -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-color: #07162e;
-            --text-color: #f5f5f5;
-            --gold-color: #2f8cff;
-            --gold-light: #a9d1ff;
-            --transition-speed: 1.2s;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EVROPEN — Plastik romlar katalogi</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07162e;
+    --bg2: #0c1e3b;
+    --card: #0f2547;
+    --line: #1b3560;
+    --blue: #2f8cff;
+    --blue-l: #a9d1ff;
+    --text: #f2f6fc;
+    --muted: #9fb2cc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+  h1, h2, h3 { font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: .06em; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  /* ---------- HEADER ---------- */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px;
+    background: linear-gradient(to bottom, rgba(7,22,46,.96), rgba(7,22,46,0));
+  }
+  .logo { font-weight: 700; letter-spacing: .3em; color: var(--blue); text-decoration: none; font-size: 1.05rem; }
+  nav a { color: var(--text); text-decoration: none; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; margin-left: 14px; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
-            letter-spacing: 0.05em;
-        }
+  /* ---------- BUTTONS ---------- */
+  .btn {
+    display: inline-block; border: 1px solid var(--blue); color: var(--blue); background: transparent;
+    padding: 13px 26px; font: 600 .74rem 'Montserrat', sans-serif; letter-spacing: .16em; text-transform: uppercase;
+    border-radius: 2px; cursor: pointer; transition: background .3s, color .3s;
+  }
+  .btn:active, .btn:hover { background: var(--blue); color: var(--bg); }
+  .btn-solid { background: var(--blue); color: #fff; width: 100%; }
+  .btn-solid:active { background: #1f6fd6; color: #fff; }
 
-        h1, h2, h3, .brand-title {
-            font-family: 'Cinzel', serif;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
+  /* ---------- HERO / TOMOSHA ---------- */
+  .hero {
+    min-height: 100vh; padding: 86px 16px 40px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    background: radial-gradient(ellipse at 50% 48%, #18406f 0%, #0b2347 52%, #07162e 100%);
+    text-align: center;
+  }
+  .hero h1 { font-size: clamp(1.45rem, 6.5vw, 2.6rem); line-height: 1.25; color: var(--blue-l); }
+  .hero p { color: var(--muted); font-size: .85rem; line-height: 1.6; max-width: 420px; margin: 8px auto 0; }
+  .room { width: min(92vw, 560px); }
+  .reveal {
+    padding: 3.2%; border-radius: 3px;
+    background: linear-gradient(160deg, #e9eef5, #c4cfdc);
+    box-shadow: inset 0 0 18px rgba(0,0,0,.35), 0 25px 60px rgba(0,0,0,.45);
+  }
+  .sill {
+    height: 16px; margin: 0 -4%; border-radius: 0 0 6px 6px;
+    background: linear-gradient(#ffffff, #d5dde7);
+    box-shadow: 0 14px 22px rgba(0,0,0,.4);
+  }
+  .hero-caption { color: var(--blue-l); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transition: opacity 1.2s ease 1.2s; min-height: 1em; }
+  .hero.is-open .hero-caption { opacity: 1; }
 
-        /* HEADER */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 30px;
-            z-index: 1000;
-            background: linear-gradient(to bottom, rgba(7,22,46,0.95), transparent);
-        }
+  /* ---------- ROM (umumiy) ---------- */
+  .win {
+    position: relative; width: 100%;
+    perspective: 1400px; container-type: inline-size;
+    --f: #eef1f5; --fd: #cfd6df; --fe: #aab5c2;
+  }
+  .win .scene { position: absolute; inset: 0; overflow: hidden; background: #8cc8ff; }
+  .win .scene svg { width: 100%; height: 100%; display: block; transform: scale(1); transition: transform 3.2s ease; }
+  .win.open .scene svg { transform: scale(1.07); }
+  /* --mm: 1 mm = (100 / W) cqw — rama qalinliklari haqiqiy o'lchamga mos */
+  .win .bar, .win .bead, .win .sash { position: absolute; }
+  .win .bar { background-color: var(--f); box-shadow: inset 0 0 0 1px var(--fe); }
+  .win .bead { border: calc(var(--mm) * 14) solid var(--fd); box-shadow: inset 0 0 0 1px var(--fe), 0 0 0 1px var(--fe); }
+  .win .sash {
+    border: calc(var(--mm) * 58) solid var(--f);
+    box-shadow: inset 0 0 0 1px var(--fe), 0 0 0 1px var(--fe), 0 4px 14px rgba(0,0,0,.0);
+    transition: transform 1.8s cubic-bezier(.45,.05,.2,1), box-shadow 1.8s; z-index: 3;
+  }
+  .win.open .sash { box-shadow: inset 0 0 0 1px var(--fe), 0 0 0 1px var(--fe), 0 6px 18px rgba(0,0,0,.35); }
+  .win.grain .bar {
+    background-image: repeating-linear-gradient(92deg, rgba(0,0,0,.07) 0 1px, transparent 1px 5px, rgba(255,255,255,.04) 5px 6px, transparent 6px 11px);
+  }
+  .win .sash.l { transform-origin: left center; }
+  .win .sash.r { transform-origin: right center; }
+  .win.open .sash.l { transform: rotateY(-62deg); }
+  .win.open .sash.r { transform: rotateY(62deg); }
+  .win .glass {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(125deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.06) 28%, rgba(255,255,255,0) 45%, rgba(255,255,255,.14) 62%, rgba(255,255,255,0) 78%),
+      rgba(175, 215, 255, .16);
+    box-shadow: inset 0 0 0 2px var(--fd);
+  }
+  .win .handle {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: calc(var(--mm) * 22); height: calc(var(--mm) * 170);
+    background: linear-gradient(90deg, #f4f6f8, #b9c2cc); border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.35);
+  }
+  .win .sash.l .handle { right: calc(var(--mm) * -44); }
+  .win .sash.r .handle { left: calc(var(--mm) * -44); }
+  .win .hinge { position: absolute; width: calc(var(--mm) * 12); height: calc(var(--mm) * 80); background: #9aa3ad; border-radius: 2px; }
+  .win .sash.l .hinge { left: calc(var(--mm) * -62); }
+  .win .sash.r .hinge { right: calc(var(--mm) * -62); }
+  .win .hinge.t { top: 6%; }
+  .win .hinge.b { bottom: 6%; }
+  .win .brand {
+    position: absolute; display: flex; align-items: center; justify-content: center;
+    font: 700 2.1cqw 'Montserrat', sans-serif; letter-spacing: .35em; color: var(--blue);
+    text-shadow: 0 1px 0 rgba(255,255,255,.25);
+  }
 
-        .logo {
-            font-size: 1.2rem;
-            color: var(--gold-color);
-            text-decoration: none;
-            letter-spacing: 0.2em;
-        }
+  /* bulut va qushlar */
+  .cloud { animation: cloud 38s linear infinite; }
+  .cloud.c2 { animation-duration: 55s; animation-delay: -20s; }
+  .cloud.c3 { animation-duration: 47s; animation-delay: -35s; }
+  @keyframes cloud { from { transform: translateX(-180px); } to { transform: translateX(760px); } }
+  .birds { animation: birds 22s linear infinite; }
+  @keyframes birds { from { transform: translate(-60px, 0); } 50% { transform: translate(320px, -18px); } to { transform: translate(700px, 6px); } }
+  .wing { animation: wing .7s ease-in-out infinite alternate; transform-origin: center; }
+  @keyframes wing { to { transform: scaleY(.45); } }
 
-        nav a {
-            color: var(--text-color);
-            text-decoration: none;
-            margin-left: 20px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            transition: color 0.3s ease;
-        }
+  /* ---------- KATALOG ---------- */
+  section.block { padding: 60px 16px; max-width: 640px; margin: 0 auto; }
+  .block-title { text-align: center; color: var(--blue); font-size: 1.35rem; margin-bottom: 8px; }
+  .block-sub { text-align: center; color: var(--muted); font-size: .8rem; margin-bottom: 30px; }
+  .product { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 20px 16px 18px; margin-bottom: 26px; }
+  .tag { color: var(--blue); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; }
+  .product h3 { font-size: 1.12rem; margin: 6px 0 8px; color: var(--text); }
+  .product p.desc { color: var(--muted); font-size: .8rem; line-height: 1.6; }
 
-        nav a:hover {
-            color: var(--gold-color);
-        }
+  .drawing { margin: 20px 0 6px; }
+  .dwg-row { display: flex; align-items: stretch; gap: 8px; }
+  .dwg-row .win-box { flex: 1; transition: width .5s; }
+  .dim-h { width: 26px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .dim-h::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--muted); }
+  .dim-h::after { content: ''; position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+  .dim-h span { writing-mode: vertical-rl; transform: rotate(180deg); background: var(--card); color: var(--text); font-size: .72rem; font-weight: 600; padding: 4px 0; position: relative; z-index: 1; }
+  .dim-w { margin: 8px 0 0 0; position: relative; text-align: center; height: 20px; }
+  .dim-w::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--muted); }
+  .dim-w::after { content: ''; position: absolute; left: 0; right: 0; top: 30%; height: 40%; border-left: 1px solid var(--muted); border-right: 1px solid var(--muted); }
+  .dim-w span { position: relative; z-index: 1; background: var(--card); padding: 0 8px; font-size: .72rem; font-weight: 600; }
+  .mini-btn { margin-top: 12px; background: none; border: none; color: var(--blue); font: 600 .72rem 'Montserrat'; letter-spacing: .08em; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
-        /* HERO SECTION */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 20px;
-            position: relative;
-            background: radial-gradient(circle at center, #0f2547 0%, #07162e 100%);
-        }
+  .opt { margin-top: 16px; }
+  .opt > label { display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--bg2); color: var(--text);
+    padding: 8px 11px; border-radius: 4px; font: 600 .76rem 'Montserrat'; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px; transition: border-color .2s, background .2s;
+  }
+  .chip.active { border-color: var(--blue); background: rgba(47,140,255,.16); color: #fff; }
+  .sw { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .qty button { width: 40px; height: 36px; background: var(--bg2); border: none; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+  .qty span { min-width: 46px; text-align: center; font-weight: 600; }
 
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 20px;
-            color: var(--gold-light);
-            animation: fadeInScale 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            opacity: 0;
-        }
+  .price { display: flex; justify-content: space-between; gap: 10px; margin: 20px 0 6px; padding: 14px; background: var(--bg2); border-radius: 4px; }
+  .price small { display: block; color: var(--muted); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 4px; }
+  .price b { font-size: 1.05rem; }
+  .price .total b { color: var(--blue-l); font-size: 1.25rem; }
+  .note { color: var(--blue-l); font-size: .74rem; min-height: 1.1em; margin-bottom: 12px; }
 
-        .hero p {
-            font-size: 1rem;
-            max-width: 600px;
-            color: #b8c7dd;
-            margin-bottom: 35px;
-            animation: fadeIn 2s 0.5s ease forwards;
-            opacity: 0;
-        }
+  .soon { opacity: .9; }
+  .soon .badge { display: inline-block; margin-top: 12px; font-size: .66rem; color: var(--muted); border: 1px dashed var(--line); padding: 5px 9px; border-radius: 3px; }
+  .soon .btn { margin-top: 14px; padding: 10px 18px; font-size: .66rem; }
 
-        .btn-gold {
-            display: inline-block;
-            padding: 14px 35px;
-            border: 1px solid var(--gold-color);
-            color: var(--gold-color);
-            background: transparent;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 0.2em;
-            cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-            animation: fadeIn 2s 1s ease forwards;
-            opacity: 0;
-        }
+  /* ---------- ALOQA ---------- */
+  footer { padding: 46px 16px 60px; text-align: center; border-top: 1px solid var(--line); background: var(--bg2); }
+  footer .logo { display: block; margin-bottom: 18px; }
+  footer p { color: var(--muted); font-size: .82rem; line-height: 1.9; }
+  footer a { color: var(--blue-l); text-decoration: none; font-weight: 600; }
+  footer .copy { margin-top: 18px; font-size: .68rem; }
 
-        .btn-gold:hover {
-            background-color: var(--gold-color);
-            color: var(--bg-color);
-            box-shadow: 0 0 30px rgba(47, 140, 255, 0.4);
-        }
-
-        /* PRODUCTS SECTION */
-        .products {
-            padding: 100px 20px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2rem;
-            margin-bottom: 60px;
-            color: var(--gold-color);
-            letter-spacing: 0.15em;
-        }.grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .card {
-            background: #0c1e3b;
-            border: 1px solid #1b3560;
-            padding: 30px;
-            position: relative;
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s ease;
-            opacity: 0;
-            transform: translateY(40px);
-        }
-
-        .card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .card:hover {
-            transform: translateY(-10px);
-            border-color: var(--gold-color);
-        }
-
-        .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--gold-light);
-        }
-
-        .card p {
-            color: #9fb2cc;
-            font-size: 0.9rem;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        .card-tag {
-            font-size: 0.7rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--gold-color);
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        /* PROMPT SECTION */
-        .prompt-box {
-            background: #091a35;
-            border: 1px dashed var(--gold-color);
-            padding: 40px 20px;
-            margin: 60px auto 0 auto;
-            max-width: 1400px;
-            color: #a9bbd3;
-            font-size: 0.85rem;
-            line-height: 1.6;
-        }
-
-        .prompt-box h3 {
-            color: var(--gold-color);
-            margin-bottom: 15px;
-        }
-
-        /* FOOTER */
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid #0f2547;
-            color: #7d92b0;
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
-            margin-top: 40px;
-        }
-
-        /* ANIMATIONS */
-        @keyframes fadeInScale {
-            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
-            100% { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        @keyframes fadeIn {
-            to { opacity: 1; }
-        }
-    </style>
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 40px); opacity: 0; z-index: 99;
+    background: #10305c; border: 1px solid var(--blue); color: #fff; padding: 12px 16px; border-radius: 6px;
+    font-size: .78rem; line-height: 1.5; width: min(92vw, 420px); text-align: center; transition: all .35s;
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+</style>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <a href="#" class="logo">EVROPEN</a>
-        <nav>
-            <a href="#fasonlar">Fasonlar</a>
-            <a href="#aloqa">Aloqa</a>
-        </nav>
-    </header>
+<header>
+  <a href="#tomosha" class="logo">EVROPEN</a>
+  <nav><a href="#tomosha">Tomosha</a><a href="#fasonlar">Fasonlar</a><a href="#aloqa">Aloqa</a></nav>
+</header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>Mukammallik San'ati</h1>
-        <p>Interyeringiz uchun eng yuqori sifat va nafis dizayndagi zamonaviy deraza romlari kolleksiyasi.</p>
-        <a href="#fasonlar" class="btn-gold">Kolleksiyani Ko'rish</a>
-    </section>
+<!-- ================= TOMOSHA BO'LIMI ================= -->
+<section class="hero" id="tomosha">
+  <div>
+    <h1>Derazangizdan<br>dunyoga qarang</h1>
+    <p>EVROPEN 6000S — issiqlikni saqlaydi, shovqinni to'sadi va manzarani ochib beradi.</p>
+  </div>
+  <div class="room">
+    <div class="reveal"><div id="heroWin"></div></div>
+    <div class="sill"></div>
+  </div>
+  <div class="hero-caption">Toza havo · keng manzara · EVROPEN</div>
+  <button class="btn" id="heroToggle">Romni ochish</button>
+</section>
 
-    <!-- Products Section -->
-    <section class="products" id="fasonlar">
-        <h2 class="section-title">Eksklyuziv Fasonlar</h2>
-        
-        <div class="grid">
-            <div class="card">
-                <span class="card-tag">Premium Balkon</span>
-                <h3>7 ko'z romlar (Balkon)</h3>
-                <p>Katta hajmli va keng manzara ochib beruvchi, yuqori issiqlik izolyatsiyasiga ega balkon fasoni.</p>
-                <button class="btn-gold order-btn" data-title="7 ko'z romlar (Balkon)" style="padding: 10px 20px; font-size: 0.7rem;">Buyurtma Berish</button>
-            </div>
-            <div class="card">
-                <span class="card-tag">Klassik Italyan</span>
-                <h3>5 ko'z romlar (Italyan)</h3>
-                <p>Yevropacha uslubdagi nafis chiziqlar va o'zgacha ochilish mexanizmiga ega dizayn.</p>
-                <button class="btn-gold order-btn" data-title="5 ko'z romlar (Italyan)" style="padding: 10px 20px; font-size: 0.7rem;">Buyurtma Berish</button>
-            </div>
-            <div class="card">
-                <span class="card-tag">Standard T</span>
-                <h3>3 ko'z romlar (T fason)</h3>
-                <p>Klassik va ixcham xonadonlar uchun eng maqbul, sinovdan o'tgan mustahkam yechim.</p>
-                <button class="btn-gold order-btn" data-title="3 ko'z romlar (T fason)" style="padding: 10px 20px; font-size: 0.7rem;">Buyurtma Berish</button>
-            </div>
-            <div class="card">
-                <span class="card-tag">Minimalist I</span>
-                <h3>2 ko'z romlar (I fason)</h3>
-                <p>Oddiy va mukammal geometrik shakl. Kichik xonalar va oshxonalar uchun ideal tanlov.</p>
-                <button class="btn-gold order-btn" data-title="2 ko'z romlar (I fason)" style="padding: 10px 20px; font-size: 0.7rem;">Buyurtma Berish</button>
-            </div>
-            <div class="card">
-                <span class="card-tag">Futuristik</span>
-                <h3>Hitech Fason Romlar</h3>
-                <p>Eng so'nggi texnologiyalar asosida yasalgan, qora va metallik detallarga boy futuristik dizayn.</p>
-                <button class="btn-gold order-btn" data-title="Hitech Fason Romlar" style="padding: 10px 20px; font-size: 0.7rem;">Buyurtma Berish</button>
-            </div>
-        </div>
+<!-- ================= FASONLAR KATALOGI ================= -->
+<section class="block" id="fasonlar">
+  <h2 class="block-title">Fasonlar katalogi</h2>
+  <p class="block-sub">O'lcham va rangni tanlang — narx darhol hisoblanadi</p>
 
-    </section>
+  <div class="product" id="p7">
+    <span class="tag">Premium balkon</span>
+    <h3>7 ko'z rom (Balkon)</h3>
+    <p class="desc">Yuqorida 3 ta qotirilgan ko'z, pastda 2 ta ochiladigan tabaqa va 2 ta katta qotirilgan oyna. EVROPEN 6000S profili.</p>
 
-    <!-- Footer -->
-    <footer id="aloqa">
-        <p>&copy; <span id="yil">2026</span> EVROPEN. Barcha huquqlar himoyalangan.</p>
-    </footer>
+    <div class="drawing">
+      <div class="dwg-row">
+        <div class="win-box"><div id="catWin"></div></div>
+        <div class="dim-h"><span id="dimH">1500 mm</span></div>
+      </div>
+      <div class="dim-w"><span id="dimW">2000 mm</span></div>
+      <button class="mini-btn" id="catToggle">Tabaqalarni ochib ko'rish</button>
+    </div>
 
-    <!-- Telegram Web App Integration Script -->
-    <script>
-        let tg = window.Telegram.WebApp;
-        tg.expand(); // Mini App'ni to'liq ekranga yoyish
-        try { tg.setHeaderColor('#07162e'); tg.setBackgroundColor('#07162e'); } catch (e) {}
+    <div class="opt"><label>Bo'yi</label><div class="chips" id="optH"></div></div>
+    <div class="opt"><label>Eni</label><div class="chips" id="optW"></div></div>
+    <div class="opt"><label>Rangi</label><div class="chips" id="optC"></div></div>
+    <div class="opt"><label>Soni</label>
+      <div class="qty"><button id="qMinus" aria-label="kamaytirish">−</button><span id="qVal">1</span><button id="qPlus" aria-label="ko'paytirish">+</button></div>
+    </div>
 
-        document.addEventListener("DOMContentLoaded", function() {
-            const cards = document.querySelectorAll(".card");
-            
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.15 });
+    <div class="price">
+      <div><small>Maydoni (1 dona)</small><b id="area">3.00 m²</b></div>
+      <div><small>1 dona narxi</small><b id="unit">180 $</b></div>
+      <div class="total"><small>Jami</small><b id="total">180 $</b></div>
+    </div>
+    <div class="note" id="discNote"></div>
+    <button class="btn btn-solid" id="orderBtn">Buyurtma berish</button>
+  </div>
 
-            cards.forEach(card => observer.observe(card));
+  <div class="product soon">
+    <span class="tag">Klassik Italyan</span><h3>5 ko'z romlar (Italyan)</h3>
+    <p class="desc">Yevropacha uslubdagi nafis chiziqlar va o'zgacha ochilish mexanizmiga ega dizayn.</p>
+    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
+    <button class="btn order-simple" data-title="5 ko'z romlar (Italyan)">Buyurtma berish</button>
+  </div>
+  <div class="product soon">
+    <span class="tag">Standard T</span><h3>3 ko'z romlar (T fason)</h3>
+    <p class="desc">Klassik va ixcham xonadonlar uchun eng maqbul, sinovdan o'tgan mustahkam yechim.</p>
+    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
+    <button class="btn order-simple" data-title="3 ko'z romlar (T fason)">Buyurtma berish</button>
+  </div>
+  <div class="product soon">
+    <span class="tag">Minimalist I</span><h3>2 ko'z romlar (I fason)</h3>
+    <p class="desc">Oddiy va mukammal geometrik shakl. Kichik xonalar va oshxonalar uchun ideal tanlov.</p>
+    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
+    <button class="btn order-simple" data-title="2 ko'z romlar (I fason)">Buyurtma berish</button>
+  </div>
+  <div class="product soon">
+    <span class="tag">Futuristik</span><h3>Hitech fason romlar</h3>
+    <p class="desc">Eng so'nggi texnologiyalar asosida yasalgan, zamonaviy va minimalistik dizayn.</p>
+    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
+    <button class="btn order-simple" data-title="Hitech fason romlar">Buyurtma berish</button>
+  </div>
+</section>
 
-            // Buyurtma tugmasi bosilganda
-            const orderButtons = document.querySelectorAll(".order-btn");
-            orderButtons.forEach(button => {
-                button.addEventListener("click", function() {
-                    let fasonName = this.getAttribute("data-title");
-                    
-                    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
-                        let data = JSON.stringify({ fason: fasonName });
-                        tg.sendData(data); // Botga ma'lumotni yuborib mini-appni yopadi
-                    } else {
-                        alert(fasonName.toUpperCase() + " uchun buyurtma qabul qilindi! Tez orada bog'lanamiz.");
-                    }
-                });
-            });
-        });
-    </script>
-    <script>document.getElementById("yil").textContent = new Date().getFullYear();</script>
+<!-- ================= ALOQA ================= -->
+<footer id="aloqa">
+  <span class="logo">EVROPEN</span>
+  <p>📞 <a href="tel:+998330730003">+998 33 073 00 03</a></p>
+  <p>📍 Toshkent viloyati, Zangiota tumani, Eshonguzar</p>
+  <p>🕘 Ish vaqti: 09:00 – 18:00</p>
+  <p class="copy">&copy; <span id="yil">2026</span> EVROPEN. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ---------------- Telegram ----------------
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) {
+    try { tg.ready(); tg.expand(); tg.setHeaderColor('#07162e'); tg.setBackgroundColor('#07162e'); } catch (e) {}
+  }
+  document.getElementById('yil').textContent = new Date().getFullYear();
+
+  // ---------------- Ranglar va narxlar ----------------
+  const COLORS = {
+    oq:          { name: 'Oq',          price: 60, f: '#eef1f5', fd: '#cfd6df', fe: '#aab5c2', grain: false, sw: '#f4f6f9' },
+    dub_mokko:   { name: 'Dub mokko',   price: 75, f: '#6b4631', fd: '#55371f', fe: '#3b2616', grain: true,  sw: '#6b4631' },
+    zolotoy_dub: { name: 'Zolotoy dub', price: 75, f: '#ad6c2f', fd: '#8b5322', fe: '#663b16', grain: true,  sw: '#ad6c2f' },
+    antrasit:    { name: 'Antrasit',    price: 75, f: '#3b4149', fd: '#2c3138', fe: '#1d2126', grain: false, sw: '#3b4149' },
+  };
+  const HEIGHTS = [1400, 1500, 1600, 1700, 1800, 1900, 2000];
+  const WIDTHS = [1800, 1900, 2000];
+  const DISCOUNT = { minQty: 10, percent: 3 };
+
+  // ---------------- Tabiat manzarasi (SVG) ----------------
+  const SCENE = `
+  <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3f9bff"/><stop offset=".65" stop-color="#bfe4ff"/><stop offset="1" stop-color="#e8f6ff"/>
+      </linearGradient>
+      <radialGradient id="sun"><stop offset="0" stop-color="#fffbe3"/><stop offset=".45" stop-color="#fff1a8" stop-opacity=".7"/><stop offset="1" stop-color="#fff1a8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4f2"/><stop offset="1" stop-color="#3d8fd0"/></linearGradient>
+    </defs>
+    <rect width="600" height="400" fill="url(#sky)"/>
+    <circle cx="470" cy="80" r="80" fill="url(#sun)"/>
+    <circle cx="470" cy="80" r="26" fill="#fffbe6"/>
+    <g fill="#fff" opacity=".92">
+      <g class="cloud"><ellipse cx="60" cy="70" rx="38" ry="13"/><ellipse cx="85" cy="62" rx="26" ry="15"/><ellipse cx="40" cy="64" rx="20" ry="11"/></g>
+      <g class="cloud c2"><ellipse cx="0" cy="120" rx="46" ry="12"/><ellipse cx="25" cy="111" rx="28" ry="14"/></g>
+      <g class="cloud c3"><ellipse cx="-80" cy="45" rx="30" ry="9"/><ellipse cx="-62" cy="39" rx="18" ry="10"/></g>
+    </g>
+    <g class="birds" fill="none" stroke="#24415f" stroke-width="1.6" stroke-linecap="round">
+      <path class="wing" d="M100 150 q6 -6 12 0 q6 -6 12 0"/>
+      <path class="wing" d="M126 140 q5 -5 10 0 q5 -5 10 0" style="animation-delay:-.3s"/>
+      <path class="wing" d="M88 136 q4 -4 8 0 q4 -4 8 0" style="animation-delay:-.5s"/>
+    </g>
+    <polygon fill="#9db9da" points="0,262 60,190 110,228 185,148 255,215 330,160 400,210 480,140 545,195 600,170 600,400 0,400"/>
+    <polygon fill="#ffffff" opacity=".9" points="185,148 170,166 181,162 190,169 200,160"/>
+    <polygon fill="#ffffff" opacity=".9" points="480,140 465,158 476,154 486,161 496,153"/>
+    <polygon fill="#ffffff" opacity=".85" points="330,160 318,174 328,171 336,176 343,170"/>
+    <polygon fill="#7a9cc4" points="0,290 80,230 150,265 230,215 320,262 400,228 480,258 560,226 600,245 600,400 0,400"/>
+    <path fill="#5aa363" d="M0 300 Q120 255 240 292 T480 285 T600 290 V400 H0Z"/>
+    <path fill="url(#lake)" d="M190 318 Q300 300 420 318 Q300 338 190 318Z" opacity=".95"/>
+    <path fill="#3f8a4b" d="M0 345 Q150 300 300 338 T600 330 V400 H0Z"/>
+    <g fill="#2c6b38">
+      <polygon points="40,330 52,292 64,330"/><polygon points="62,334 76,286 90,334"/><polygon points="520,322 533,282 546,322"/>
+      <polygon points="545,326 560,276 575,326"/><polygon points="455,330 465,300 475,330"/><polygon points="120,338 130,308 140,338"/>
+    </g>
+    <path fill="#2f7a3c" d="M0 372 Q200 340 400 368 T600 362 V400 H0Z"/>
+    <g fill="#ffe36e"><circle cx="160" cy="378" r="2.2"/><circle cx="240" cy="384" r="2"/><circle cx="330" cy="376" r="2.2"/><circle cx="420" cy="386" r="2"/><circle cx="90" cy="388" r="2"/></g>
+    <g fill="#ff8fb1"><circle cx="200" cy="389" r="2"/><circle cx="375" cy="390" r="2"/><circle cx="500" cy="382" r="2"/></g>
+  </svg>`;
+
+  // ---------------- 7 ko'z rom chizmasi ----------------
+  // Chizma: yuqorida 3 ta qotirilgan ko'z (400 mm), pastda C1 (chapdan ochiladi), F4, F5, C2 (o'ngdan ochiladi)
+  function renderWindow(el, W, H, colorKey) {
+    const c = COLORS[colorKey];
+    const wasOpen = el.classList.contains('open');
+    el.className = 'win' + (c.grain ? ' grain' : '') + (wasOpen ? ' open' : '');
+    el.style.aspectRatio = W + ' / ' + H;
+    el.style.setProperty('--f', c.f);
+    el.style.setProperty('--fd', c.fd);
+    el.style.setProperty('--fe', c.fe);
+    el.style.setProperty('--mm', (100 / W) + 'cqw');
+
+    const F = 62, B = 64, T = 400;           // rama, impost, yuqori qator balandligi (mm)
+    const R = (x, y, w, h) => `left:${x / W * 100}%;top:${y / H * 100}%;width:${w / W * 100}%;height:${h / H * 100}%;`;
+    let html = `<div class="scene">${SCENE}</div>`;
+
+    // Qotirilgan oyna (F)
+    const fixed = (x, y, w, h) => {
+      html += `<div class="bead" style="${R(x, y, w, h)}"><div class="glass"></div></div>`;
+    };
+    // Ochiladigan tabaqa (C): 'l' — chapdan, 'r' — o'ngdan ochiladi
+    const sash = (x, y, w, h, side) => {
+      html += `<div class="sash ${side}" style="${R(x, y, w, h)}">
+        <div class="glass"></div><div class="handle"></div><div class="hinge t"></div><div class="hinge b"></div>
+      </div>`;
+    };
+
+    // Yuqori qator: F1, F2, F3
+    for (let i = 0; i < 3; i++) {
+      const x0 = i === 0 ? F : (W * i) / 3 + B / 2;
+      const x1 = i === 2 ? W - F : (W * (i + 1)) / 3 - B / 2;
+      fixed(x0, F, x1 - x0, T - B / 2 - F);
+    }
+    // Pastki qator: C1, F4, F5, C2
+    for (let i = 0; i < 4; i++) {
+      const x0 = i === 0 ? F : (W * i) / 4 + B / 2;
+      const x1 = i === 3 ? W - F : (W * (i + 1)) / 4 - B / 2;
+      const y0 = T + B / 2, h = H - F - y0;
+      if (i === 0) sash(x0, y0, x1 - x0, h, 'l');
+      else if (i === 3) sash(x0, y0, x1 - x0, h, 'r');
+      else fixed(x0, y0, x1 - x0, h);
+    }
+
+    // Rama va impostlar
+    const bars = [
+      [0, 0, W, F], [0, H - F, W, F], [0, 0, F, H], [W - F, 0, F, H],      // tashqi rama
+      [0, T - B / 2, W, B],                                                // gorizontal impost
+      [W / 3 - B / 2, 0, B, T], [(2 * W) / 3 - B / 2, 0, B, T],            // yuqori impostlar
+      [W / 4 - B / 2, T, B, H - T], [W / 2 - B / 2, T, B, H - T], [(3 * W) / 4 - B / 2, T, B, H - T], // pastki impostlar
+    ];
+    bars.forEach(b => { html += `<div class="bar" style="${R(...b)}"></div>`; });
+
+    // EVROPEN belgisi pastki ramada
+    html += `<div class="brand" style="${R(W / 2 - 300, H - F, 600, F)}">EVROPEN</div>`;
+    el.innerHTML = html;
+  }
+
+  // ---------------- Tomosha bo'limi ----------------
+  const hero = document.getElementById('tomosha');
+  const heroWin = document.getElementById('heroWin');
+  const heroBtn = document.getElementById('heroToggle');
+  renderWindow(heroWin, 2000, 1500, 'oq');
+  function setHeroOpen(open) {
+    heroWin.classList.toggle('open', open);
+    hero.classList.toggle('is-open', open);
+    heroBtn.textContent = open ? 'Romni yopish' : 'Romni ochish';
+  }
+  heroBtn.addEventListener('click', () => setHeroOpen(!heroWin.classList.contains('open')));
+  heroWin.addEventListener('click', () => setHeroOpen(!heroWin.classList.contains('open')));
+  setTimeout(() => setHeroOpen(true), 1200);
+
+  // ---------------- Katalog: 7 ko'z rom ----------------
+  const state = { H: 1500, W: 2000, color: 'oq', qty: 1 };
+  const catWin = document.getElementById('catWin');
+
+  function chips(containerId, items, key, label) {
+    const box = document.getElementById(containerId);
+    box.innerHTML = '';
+    items.forEach(v => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (state[key] === v ? ' active' : '');
+      if (key === 'color') b.innerHTML = `<span class="sw" style="background:${COLORS[v].sw}"></span>${COLORS[v].name}`;
+      else b.textContent = label(v);
+      b.addEventListener('click', () => { state[key] = v; update(); });
+      box.appendChild(b);
+    });
+  }
+  const m = v => (v / 1000).toFixed(v % 100 ? 2 : 1) + ' m';
+  const money = v => (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }).replace(/,/g, ' ') + ' $';
+
+  function calc() {
+    const area = (state.W / 1000) * (state.H / 1000);
+    const unit = Math.round(area * COLORS[state.color].price * 100) / 100;
+    const sub = unit * state.qty;
+    const disc = state.qty >= DISCOUNT.minQty ? Math.round(sub * DISCOUNT.percent) / 100 : 0;
+    return { area, unit, sub, disc, total: Math.round((sub - disc) * 100) / 100 };
+  }
+
+  function update() {
+    chips('optH', HEIGHTS, 'H', m);
+    chips('optW', WIDTHS, 'W', m);
+    chips('optC', Object.keys(COLORS), 'color');
+    renderWindow(catWin, state.W, state.H, state.color);
+    document.getElementById('dimW').textContent = state.W + ' mm';
+    document.getElementById('dimH').textContent = state.H + ' mm';
+    // Chizma kengligi o'lchamga mos o'zgaradi (2000 mm = to'liq kenglik)
+    const ratio = state.W / 2000;
+    document.querySelector('#p7 .win-box').style.flex = 'none';
+    document.querySelector('#p7 .win-box').style.width = `calc((100% - 34px) * ${ratio})`;
+    document.querySelector('#p7 .dim-w').style.width = `calc((100% - 34px) * ${ratio})`;
+    const p = calc();
+    document.getElementById('qVal').textContent = state.qty;
+    document.getElementById('area').textContent = p.area.toFixed(2) + ' m²';
+    document.getElementById('unit').textContent = money(p.unit);
+    document.getElementById('total').textContent = money(p.total);
+    document.getElementById('discNote').textContent = p.disc
+      ? `Optom chegirma ${DISCOUNT.percent}%: −${money(p.disc)}`
+      : `${DISCOUNT.minQty} donadan boshlab ${DISCOUNT.percent}% optom chegirma`;
+  }
+  document.getElementById('qMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); update(); });
+  document.getElementById('qPlus').addEventListener('click', () => { state.qty = Math.min(999, state.qty + 1); update(); });
+  const catBtn = document.getElementById('catToggle');
+  const toggleCat = () => {
+    const open = !catWin.classList.contains('open');
+    catWin.classList.toggle('open', open);
+    catBtn.textContent = open ? 'Tabaqalarni yopish' : "Tabaqalarni ochib ko'rish";
+  };
+  catBtn.addEventListener('click', toggleCat);
+  catWin.addEventListener('click', toggleCat);
+  update();
+
+  // ---------------- Buyurtma ----------------
+  function toast(text) {
+    const t = document.getElementById('toast');
+    t.textContent = text;
+    t.classList.add('show');
+    clearTimeout(t._h);
+    t._h = setTimeout(() => t.classList.remove('show'), 4500);
+  }
+  function send(data) {
+    if (tg && tg.initData) {
+      try { tg.sendData(JSON.stringify(data)); return; } catch (e) {}
+    }
+    toast("Buyurtma berish uchun katalogni bot pastidagi «📋 Katalog» tugmasi orqali oching yoki qo'ng'iroq qiling: +998 33 073 00 03");
+  }
+  document.getElementById('orderBtn').addEventListener('click', () => {
+    const p = calc();
+    send({
+      fason: "7 ko'z rom (Balkon)",
+      eni_mm: state.W, boyi_mm: state.H,
+      rang: COLORS[state.color].name,
+      soni: state.qty,
+      maydon_m2: Math.round(p.area * 100) / 100,
+      narx_dona: p.unit,
+      chegirma: p.disc,
+      jami: p.total,
+    });
+  });
+  document.querySelectorAll('.order-simple').forEach(b =>
+    b.addEventListener('click', () => send({ fason: b.getAttribute('data-title') }))
+  );
+</script>
 </body>
 </html>
