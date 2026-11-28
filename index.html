@@ -64,6 +64,7 @@
   }
   .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
   .btn-ghost { border-color: var(--line); color: var(--blue-l); }
+  .top-note { color: var(--muted); font-size: .7rem; margin-top: 8px; }
   .dwg-actions { display: flex; gap: 18px; flex-wrap: wrap; }
   .hero-caption { color: var(--blue-l); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transition: opacity 1.2s ease 1.2s; min-height: 1em; }
   .hero.is-open .hero-caption { opacity: 1; }
@@ -232,45 +233,9 @@
   <h2 class="block-title">Fasonlar katalogi</h2>
   <p class="block-sub">O'lcham va rangni tanlang — narx darhol hisoblanadi</p>
 
-  <div class="product" id="p7">
-    <span class="tag">Premium balkon</span>
-    <h3>7 ko'z rom (Balkon)</h3>
-    <p class="desc">Yuqorida 3 ta qotirilgan ko'z, pastda 2 ta ochiladigan tabaqa va 2 ta katta qotirilgan oyna. EVROPEN 6000S profili.</p>
+  <!-- Konfiguratorli fasonlar (JS orqali yasaladi): 7 ko'z balkon, 5 ko'z Italyan -->
+  <div id="products"></div>
 
-    <div class="drawing">
-      <div class="dwg-row">
-        <div class="win-box"><div id="catWin"></div></div>
-        <div class="dim-h"><span id="dimH">1500 mm</span></div>
-      </div>
-      <div class="dim-w"><span id="dimW">2000 mm</span></div>
-      <div class="dwg-actions">
-        <button class="mini-btn" id="catToggle">Tabaqalarni ochib ko'rish</button>
-        <button class="mini-btn" id="catFilm">🎨 Rangni ko'rish</button>
-      </div>
-    </div>
-
-    <div class="opt"><label>Bo'yi</label><div class="chips" id="optH"></div></div>
-    <div class="opt"><label>Eni</label><div class="chips" id="optW"></div></div>
-    <div class="opt"><label>Rangi</label><div class="chips" id="optC"></div></div>
-    <div class="opt"><label>Soni</label>
-      <div class="qty"><button id="qMinus" aria-label="kamaytirish">−</button><span id="qVal">1</span><button id="qPlus" aria-label="ko'paytirish">+</button></div>
-    </div>
-
-    <div class="price">
-      <div><small>Maydoni (1 dona)</small><b id="area">3.00 m²</b></div>
-      <div><small>1 dona narxi</small><b id="unit">180 $</b></div>
-      <div class="total"><small>Jami</small><b id="total">180 $</b></div>
-    </div>
-    <div class="note" id="discNote"></div>
-    <button class="btn btn-solid" id="orderBtn">Buyurtma berish</button>
-  </div>
-
-  <div class="product soon">
-    <span class="tag">Klassik Italyan</span><h3>5 ko'z romlar (Italyan)</h3>
-    <p class="desc">Yevropacha uslubdagi nafis chiziqlar va o'zgacha ochilish mexanizmiga ega dizayn.</p>
-    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
-    <button class="btn order-simple" data-title="5 ko'z romlar (Italyan)">Buyurtma berish</button>
-  </div>
   <div class="product soon">
     <span class="tag">Standard T</span><h3>3 ko'z romlar (T fason)</h3>
     <p class="desc">Klassik va ixcham xonadonlar uchun eng maqbul, sinovdan o'tgan mustahkam yechim.</p>
@@ -317,8 +282,6 @@
     zolotoy_dub: { name: 'Zolotoy dub', price: 75, f: '#b4742f', fd: '#9d6227', grain: true,  sw: '#b4742f', hc: 'linear-gradient(90deg,#bf8142,#7d4e20)' },
     antrasit:    { name: 'Antrasit',    price: 75, f: '#3b4149', fd: '#32373e', grain: false, sw: '#3b4149', hc: 'linear-gradient(90deg,#4d545d,#23272c)' },
   };
-  const HEIGHTS = [1400, 1500, 1600, 1700, 1800, 1900, 2000];
-  const WIDTHS = [1800, 1900, 2000];
   const DISCOUNT = { minQty: 10, percent: 3 };
 
   // ---------------- Tabiat manzarasi (SVG) ----------------
@@ -395,9 +358,20 @@
   document.documentElement.style.setProperty('--film-v', filmTile('v'));
   document.documentElement.style.setProperty('--film-b', filmTile('b'));
 
-  // ---------------- 7 ko'z rom chizmasi ----------------
-  // Chizma: yuqorida 3 ta qotirilgan ko'z (400 mm), pastda C1 (chapdan ochiladi), F4, F5, C2 (o'ngdan ochiladi)
-  function renderWindow(el, W, H, colorKey) {
+  // ---------------- Fason sxemalari ----------------
+  // T — yuqori qator balandligi (mm), top — yuqoridagi qotirilgan ko'zlar soni,
+  // bottom — pastki ko'zlar chapdan o'ngga: 'F' qotirilgan, 'l' chapdan ochiladi (loplari chapda), 'r' o'ngdan ochiladi
+  // Hamma fasonlar uchun: romning bo'yiga qarab yuqori ko'zlar balandligi (mm)
+  const TOP_H = { 1300: 300, 1400: 340, 1500: 380, 1600: 380, 1700: 400, 1800: 450, 1900: 450, 2000: 500 };
+  const topHeight = H => TOP_H[H] || Math.round(H * 0.25);
+  const LAYOUTS = {
+    b7:  { top: 3, bottom: ['l', 'F', 'F', 'r'] },   // 7 ko'z balkon: C1, F4, F5, C2
+    i5a: { top: 2, bottom: ['F', 'r', 'F'] },        // 5 ko'z Italyan, 1 tabaqa: F3, C1, F4
+    i5b: { top: 2, bottom: ['l', 'F', 'r'] },        // 5 ko'z Italyan, 2 tabaqa: C1, F3, C2
+  };
+
+  // ---------------- Rom chizmasi ----------------
+  function renderWindow(el, W, H, colorKey, layout = LAYOUTS.b7) {
     const c = COLORS[colorKey];
     const wasOpen = el.classList.contains('open');
     const noFilm = el.classList.contains('nofilm');
@@ -409,7 +383,8 @@
     el.style.setProperty('--mm', (100 / W) + 'cqw');
 
     // mm: rama, impost, yuqori qator, tabaqa profili, shtapik, tabaqaning ramaga chiqishi
-    const F = 64, B = 70, T = 400, S = 62, BEAD = 18, OV = 8;
+    const F = 64, B = 70, S = 62, BEAD = 18, OV = 8;
+    const T = topHeight(H), TOP = layout.top, BOT = layout.bottom, N = BOT.length;
 
     // PW×PH o'lchamli ota-elementga nisbatan foizlarda joylash
     const pos = (x, y, w, h, PW, PH) => `left:${x / PW * 100}%;top:${y / PH * 100}%;width:${w / PW * 100}%;height:${h / PH * 100}%;`;
@@ -437,8 +412,8 @@
     // Tashqi rama (4 ta 45° bo'lak) va impostlar (T-simon o'rta ulanishlar)
     const framePieces = [...miterRect(0, 0, W, H, F)];
     framePieces.push({ s: 'ih', x: F, y: T - B / 2, w: W - 2 * F, h: B });
-    [W / 3, (2 * W) / 3].forEach(cx => framePieces.push({ s: 'iv', x: cx - B / 2, y: F, w: B, h: T - B / 2 - F }));
-    [W / 4, W / 2, (3 * W) / 4].forEach(cx => framePieces.push({ s: 'iv', x: cx - B / 2, y: T + B / 2, w: B, h: H - F - T - B / 2 }));
+    for (let i = 1; i < TOP; i++) { const cx = (W * i) / TOP; framePieces.push({ s: 'iv', x: cx - B / 2, y: F, w: B, h: T - B / 2 - F }); }
+    for (let i = 1; i < N; i++) { const cx = (W * i) / N; framePieces.push({ s: 'iv', x: cx - B / 2, y: T + B / 2, w: B, h: H - F - T - B / 2 }); }
     framePieces.forEach(p => { html += pieceHtml(p, W, H); });
 
     // Qotirilgan oyna: shtapik (45°) + shisha
@@ -464,20 +439,19 @@
       html += `<div class="sash ${side}" style="${pos(x, y, w, h, W, H)}">${s}</div>`;
     };
 
-    // Yuqori qator: F1, F2, F3
-    for (let i = 0; i < 3; i++) {
-      const x0 = i === 0 ? F : (W * i) / 3 + B / 2;
-      const x1 = i === 2 ? W - F : (W * (i + 1)) / 3 - B / 2;
+    // Yuqori qator: qotirilgan ko'zlar
+    for (let i = 0; i < TOP; i++) {
+      const x0 = i === 0 ? F : (W * i) / TOP + B / 2;
+      const x1 = i === TOP - 1 ? W - F : (W * (i + 1)) / TOP - B / 2;
       fixed(x0, F, x1 - x0, T - B / 2 - F);
     }
-    // Pastki qator: C1, F4, F5, C2
-    for (let i = 0; i < 4; i++) {
-      const x0 = i === 0 ? F : (W * i) / 4 + B / 2;
-      const x1 = i === 3 ? W - F : (W * (i + 1)) / 4 - B / 2;
+    // Pastki qator: sxema bo'yicha qotirilgan yoki ochiladigan
+    for (let i = 0; i < N; i++) {
+      const x0 = i === 0 ? F : (W * i) / N + B / 2;
+      const x1 = i === N - 1 ? W - F : (W * (i + 1)) / N - B / 2;
       const y0 = T + B / 2, h = H - F - y0;
-      if (i === 0) sash(x0, y0, x1 - x0, h, 'l');
-      else if (i === 3) sash(x0, y0, x1 - x0, h, 'r');
-      else fixed(x0, y0, x1 - x0, h);
+      if (BOT[i] === 'F') fixed(x0, y0, x1 - x0, h);
+      else sash(x0, y0, x1 - x0, h, BOT[i]);
     }
 
     // Rama va impostlardagi plyonka
@@ -507,72 +481,137 @@
   const heroFilmBtn = document.getElementById('heroFilm');
   heroFilmBtn.addEventListener('click', () => setFilm(heroWin, heroFilmBtn, heroWin.classList.contains('nofilm')));
 
-  // ---------------- Katalog: 7 ko'z rom ----------------
-  const state = { H: 1500, W: 2000, color: 'oq', qty: 1 };
-  const catWin = document.getElementById('catWin');
-
-  function chips(containerId, items, key, label) {
-    const box = document.getElementById(containerId);
-    box.innerHTML = '';
-    items.forEach(v => {
-      const b = document.createElement('button');
-      b.className = 'chip' + (state[key] === v ? ' active' : '');
-      if (key === 'color') b.innerHTML = `<span class="sw" style="background:${COLORS[v].sw}"></span>${COLORS[v].name}`;
-      else b.textContent = label(v);
-      b.addEventListener('click', () => {
-        state[key] = v;
-        // rang tanlanganda plyonka olib tashlanadi — profilning asl rangi ko'rinadi
-        if (key === 'color') setFilm(catWin, document.getElementById('catFilm'), false);
-        update();
-      });
-      box.appendChild(b);
-    });
-  }
+  // ---------------- Katalog: konfiguratorli fasonlar ----------------
+  const range = (a, b) => { const r = []; for (let v = a; v <= b; v += 100) r.push(v); return r; };
+  const PRODUCTS = [
+    {
+      id: 'b7', tag: 'Premium balkon', title: "7 ko'z rom (Balkon)",
+      desc: "Yuqorida 3 ta qotirilgan ko'z, pastda 2 ta ochiladigan tabaqa va 2 ta katta qotirilgan oyna. EVROPEN 6000S profili.",
+      heights: range(1400, 2000), widths: range(1800, 2000), H: 1500, W: 2000,
+      variants: [{ name: '', layout: LAYOUTS.b7 }],
+    },
+    {
+      id: 'i5', tag: 'Klassik Italyan', title: "5 ko'z rom (Italyan)",
+      desc: "Yuqorida 2 ta qotirilgan ko'z, pastda 3 ta ko'z — bitta yoki ikkita ochiladigan tabaqa bilan. EVROPEN 6000S profili.",
+      heights: range(1300, 2000), widths: range(1200, 2000), H: 1300, W: 1200,
+      variants: [{ name: '1 tabaqa ochiladi', layout: LAYOUTS.i5a }, { name: '2 tabaqa ochiladi', layout: LAYOUTS.i5b }],
+    },
+  ];
   const m = v => (v / 1000).toFixed(v % 100 ? 2 : 1) + ' m';
   const money = v => (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }).replace(/,/g, ' ') + ' $';
 
-  function calc() {
-    const area = (state.W / 1000) * (state.H / 1000);
-    const unit = Math.round(area * COLORS[state.color].price * 100) / 100;
-    const sub = unit * state.qty;
-    const disc = state.qty >= DISCOUNT.minQty ? Math.round(sub * DISCOUNT.percent) / 100 : 0;
-    return { area, unit, sub, disc, total: Math.round((sub - disc) * 100) / 100 };
+  function chipRow(box, items, isActive, label, onPick) {
+    box.innerHTML = '';
+    items.forEach(v => {
+      const b = document.createElement('button');
+      b.className = 'chip' + (isActive(v) ? ' active' : '');
+      b.innerHTML = label(v);
+      b.addEventListener('click', () => onPick(v));
+      box.appendChild(b);
+    });
   }
 
-  function update() {
-    chips('optH', HEIGHTS, 'H', m);
-    chips('optW', WIDTHS, 'W', m);
-    chips('optC', Object.keys(COLORS), 'color');
-    renderWindow(catWin, state.W, state.H, state.color);
-    document.getElementById('dimW').textContent = state.W + ' mm';
-    document.getElementById('dimH').textContent = state.H + ' mm';
-    // Chizma kengligi o'lchamga mos o'zgaradi (2000 mm = to'liq kenglik)
-    const ratio = state.W / 2000;
-    document.querySelector('#p7 .win-box').style.flex = 'none';
-    document.querySelector('#p7 .win-box').style.width = `calc((100% - 34px) * ${ratio})`;
-    document.querySelector('#p7 .dim-w').style.width = `calc((100% - 34px) * ${ratio})`;
-    const p = calc();
-    document.getElementById('qVal').textContent = state.qty;
-    document.getElementById('area').textContent = p.area.toFixed(2) + ' m²';
-    document.getElementById('unit').textContent = money(p.unit);
-    document.getElementById('total').textContent = money(p.total);
-    document.getElementById('discNote').textContent = p.disc
-      ? `Optom chegirma ${DISCOUNT.percent}%: −${money(p.disc)}`
-      : `${DISCOUNT.minQty} donadan boshlab ${DISCOUNT.percent}% optom chegirma`;
+  function mountProduct(P) {
+    const st = { H: P.H, W: P.W, v: 0, color: 'oq', qty: 1 };
+    const card = document.createElement('div');
+    card.className = 'product';
+    card.id = 'p-' + P.id;
+    card.innerHTML = `
+      <span class="tag">${P.tag}</span>
+      <h3>${P.title}</h3>
+      <p class="desc">${P.desc}</p>
+      <div class="drawing">
+        <div class="dwg-row">
+          <div class="win-box"><div class="cw"></div></div>
+          <div class="dim-h"><span class="dh"></span></div>
+        </div>
+        <div class="dim-w"><span class="dw"></span></div>
+        <div class="top-note"></div>
+        <div class="dwg-actions">
+          <button class="mini-btn b-open">Tabaqalarni ochib ko'rish</button>
+          <button class="mini-btn b-film">🎨 Rangni ko'rish</button>
+        </div>
+      </div>
+      ${P.variants.length > 1 ? `<div class="opt"><label>Ochilishi</label><div class="chips o-v"></div></div>` : ''}
+      <div class="opt"><label>Bo'yi</label><div class="chips o-h"></div></div>
+      <div class="opt"><label>Eni</label><div class="chips o-w"></div></div>
+      <div class="opt"><label>Rangi</label><div class="chips o-c"></div></div>
+      <div class="opt"><label>Soni</label>
+        <div class="qty"><button class="q-m" aria-label="kamaytirish">−</button><span class="q-v">1</span><button class="q-p" aria-label="ko'paytirish">+</button></div>
+      </div>
+      <div class="price">
+        <div><small>Maydoni (1 dona)</small><b class="r-a"></b></div>
+        <div><small>1 dona narxi</small><b class="r-u"></b></div>
+        <div class="total"><small>Jami</small><b class="r-t"></b></div>
+      </div>
+      <div class="note r-n"></div>
+      <button class="btn btn-solid r-o">Buyurtma berish</button>`;
+    document.getElementById('products').appendChild(card);
+    const $ = sel => card.querySelector(sel);
+    const win = $('.cw'), bOpen = $('.b-open'), bFilm = $('.b-film');
+    const maxW = Math.max(...P.widths);
+
+    const calc = () => {
+      const area = (st.W / 1000) * (st.H / 1000);
+      const unit = Math.round(area * COLORS[st.color].price * 100) / 100;
+      const sub = unit * st.qty;
+      const disc = st.qty >= DISCOUNT.minQty ? Math.round(sub * DISCOUNT.percent) / 100 : 0;
+      return { area, unit, disc, total: Math.round((sub - disc) * 100) / 100 };
+    };
+
+    function update() {
+      if (P.variants.length > 1)
+        chipRow($('.o-v'), P.variants.map((_, i) => i), i => st.v === i, i => P.variants[i].name, i => { st.v = i; update(); });
+      chipRow($('.o-h'), P.heights, v => st.H === v, m, v => { st.H = v; update(); });
+      chipRow($('.o-w'), P.widths, v => st.W === v, m, v => { st.W = v; update(); });
+      chipRow($('.o-c'), Object.keys(COLORS), v => st.color === v,
+        v => `<span class="sw" style="background:${COLORS[v].sw}"></span>${COLORS[v].name}`,
+        v => { st.color = v; setFilm(win, bFilm, false); update(); });  // rang tanlanganda plyonka olinadi
+      renderWindow(win, st.W, st.H, st.color, P.variants[st.v].layout);
+      $('.dw').textContent = st.W + ' mm';
+      $('.dh').textContent = st.H + ' mm';
+      $('.top-note').textContent = `Yuqori ko'zlar balandligi: ${topHeight(st.H)} mm`;
+      // Chizma kengligi o'lchamga mos (eng katta eni = to'liq kenglik)
+      const ratio = st.W / maxW;
+      $('.win-box').style.flex = 'none';
+      $('.win-box').style.width = `calc((100% - 34px) * ${ratio})`;
+      $('.dim-w').style.width = `calc((100% - 34px) * ${ratio})`;
+      const p = calc();
+      $('.q-v').textContent = st.qty;
+      $('.r-a').textContent = p.area.toFixed(2) + ' m²';
+      $('.r-u').textContent = money(p.unit);
+      $('.r-t').textContent = money(p.total);
+      $('.r-n').textContent = p.disc
+        ? `Optom chegirma ${DISCOUNT.percent}%: −${money(p.disc)}`
+        : `${DISCOUNT.minQty} donadan boshlab ${DISCOUNT.percent}% optom chegirma`;
+    }
+
+    $('.q-m').addEventListener('click', () => { st.qty = Math.max(1, st.qty - 1); update(); });
+    $('.q-p').addEventListener('click', () => { st.qty = Math.min(999, st.qty + 1); update(); });
+    const toggleOpen = () => {
+      const open = !win.classList.contains('open');
+      win.classList.toggle('open', open);
+      bOpen.textContent = open ? 'Tabaqalarni yopish' : "Tabaqalarni ochib ko'rish";
+    };
+    bOpen.addEventListener('click', toggleOpen);
+    win.addEventListener('click', toggleOpen);
+    bFilm.addEventListener('click', () => setFilm(win, bFilm, win.classList.contains('nofilm')));
+    $('.r-o').addEventListener('click', () => {
+      const p = calc(), vn = P.variants[st.v].name;
+      send({
+        fason: P.title + (vn ? ' — ' + vn : ''),
+        eni_mm: st.W, boyi_mm: st.H,
+        rang: COLORS[st.color].name,
+        soni: st.qty,
+        maydon_m2: Math.round(p.area * 100) / 100,
+        narx_dona: p.unit,
+        chegirma: p.disc,
+        jami: p.total,
+      });
+    });
+    update();
   }
-  document.getElementById('qMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); update(); });
-  document.getElementById('qPlus').addEventListener('click', () => { state.qty = Math.min(999, state.qty + 1); update(); });
-  const catBtn = document.getElementById('catToggle');
-  const toggleCat = () => {
-    const open = !catWin.classList.contains('open');
-    catWin.classList.toggle('open', open);
-    catBtn.textContent = open ? 'Tabaqalarni yopish' : "Tabaqalarni ochib ko'rish";
-  };
-  catBtn.addEventListener('click', toggleCat);
-  const catFilmBtn = document.getElementById('catFilm');
-  catFilmBtn.addEventListener('click', () => setFilm(catWin, catFilmBtn, catWin.classList.contains('nofilm')));
-  catWin.addEventListener('click', toggleCat);
-  update();
+  PRODUCTS.forEach(mountProduct);
 
   // ---------------- Buyurtma ----------------
   function toast(text) {
@@ -588,19 +627,6 @@
     }
     toast("Buyurtma berish uchun katalogni bot pastidagi «📋 Katalog» tugmasi orqali oching yoki qo'ng'iroq qiling: +998 33 073 00 03");
   }
-  document.getElementById('orderBtn').addEventListener('click', () => {
-    const p = calc();
-    send({
-      fason: "7 ko'z rom (Balkon)",
-      eni_mm: state.W, boyi_mm: state.H,
-      rang: COLORS[state.color].name,
-      soni: state.qty,
-      maydon_m2: Math.round(p.area * 100) / 100,
-      narx_dona: p.unit,
-      chegirma: p.disc,
-      jami: p.total,
-    });
-  });
   document.querySelectorAll('.order-simple').forEach(b =>
     b.addEventListener('click', () => send({ fason: b.getAttribute('data-title') }))
   );
