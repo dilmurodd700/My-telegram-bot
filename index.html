@@ -118,6 +118,9 @@
   .win .sash.r { transform-origin: right center; }
   .win.open .sash.l { transform: rotateY(-62deg); }
   .win.open .sash.r { transform: rotateY(62deg); }
+  /* Tepadan qiya ochilish: tabaqa pastki loplar atrofida xonaga egiladi */
+  .win[data-m="tilt"] .sash { transform-origin: 50% 100%; }
+  .win.open[data-m="tilt"] .sash { transform: rotateX(-14deg); }
   .win .hb, .win .hl, .win .hg { position: absolute; background: var(--hc); z-index: 4; box-shadow: 0 1px 2px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.35); }
   .win .hb { width: calc(var(--mm) * 28); height: calc(var(--mm) * 76); border-radius: calc(var(--mm) * 12); }
   .win .hl { width: calc(var(--mm) * 17); height: calc(var(--mm) * 135); border-radius: calc(var(--mm) * 9); }
@@ -231,29 +234,11 @@
 <!-- ================= FASONLAR KATALOGI ================= -->
 <section class="block" id="fasonlar">
   <h2 class="block-title">Fasonlar katalogi</h2>
-  <p class="block-sub">O'lcham va rangni tanlang — narx darhol hisoblanadi</p>
+  <p class="block-sub">O'lcham va rangni tanlang — narx darhol hisoblanadi.<br>Barcha tabaqalar 2 xil ochiladi: ↔ yon tomonga va ⤵ tepadan qiya</p>
 
-  <!-- Konfiguratorli fasonlar (JS orqali yasaladi): 7 ko'z balkon, 5 ko'z Italyan -->
+  <!-- Konfiguratorli fasonlar (JS orqali yasaladi): 7 ko'z, 5 ko'z Italyan, 3 ko'z T, 2 ko'z I, 3 ko'z Hitech -->
   <div id="products"></div>
 
-  <div class="product soon">
-    <span class="tag">Standard T</span><h3>3 ko'z romlar (T fason)</h3>
-    <p class="desc">Klassik va ixcham xonadonlar uchun eng maqbul, sinovdan o'tgan mustahkam yechim.</p>
-    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
-    <button class="btn order-simple" data-title="3 ko'z romlar (T fason)">Buyurtma berish</button>
-  </div>
-  <div class="product soon">
-    <span class="tag">Minimalist I</span><h3>2 ko'z romlar (I fason)</h3>
-    <p class="desc">Oddiy va mukammal geometrik shakl. Kichik xonalar va oshxonalar uchun ideal tanlov.</p>
-    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
-    <button class="btn order-simple" data-title="2 ko'z romlar (I fason)">Buyurtma berish</button>
-  </div>
-  <div class="product soon">
-    <span class="tag">Futuristik</span><h3>Hitech fason romlar</h3>
-    <p class="desc">Eng so'nggi texnologiyalar asosida yasalgan, zamonaviy va minimalistik dizayn.</p>
-    <span class="badge">Chizmasi tez orada qo'shiladi</span><br>
-    <button class="btn order-simple" data-title="Hitech fason romlar">Buyurtma berish</button>
-  </div>
 </section>
 
 <!-- ================= ALOQA ================= -->
@@ -368,6 +353,13 @@
     b7:  { top: 3, bottom: ['l', 'F', 'F', 'r'] },   // 7 ko'z balkon: C1, F4, F5, C2
     i5a: { top: 2, bottom: ['F', 'r', 'F'] },        // 5 ko'z Italyan, 1 tabaqa: F3, C1, F4
     i5b: { top: 2, bottom: ['l', 'F', 'r'] },        // 5 ko'z Italyan, 2 tabaqa: C1, F3, C2
+    t3r: { top: 1, bottom: ['F', 'r'] },             // 3 ko'z T: F1 tepada, pastda F2 + C1 (o'ngga ochiladi)
+    t3l: { top: 1, bottom: ['F', 'l'] },             // 3 ko'z T: C1 chapga ochiladi
+    i2r: { top: 0, bottom: ['F', 'r'] },             // 2 ko'z I: F1 + C1 (o'ngga ochiladi)
+    i2l: { top: 0, bottom: ['F', 'l'] },             // 2 ko'z I: C1 chapga ochiladi
+    h3r: { top: 0, bottom: ['F', 'r', 'F'] },        // 3 ko'z Hitech: o'rtada C1, o'ngga
+    h3l: { top: 0, bottom: ['F', 'l', 'F'] },        // 3 ko'z Hitech: o'rtada C1, chapga
+    h3b: { top: 0, bottom: ['l', 'F', 'r'] },        // 3 ko'z Hitech: C1 + F1 + C2
   };
 
   // ---------------- Rom chizmasi ----------------
@@ -384,7 +376,9 @@
 
     // mm: rama, impost, yuqori qator, tabaqa profili, shtapik, tabaqaning ramaga chiqishi
     const F = 64, B = 70, S = 62, BEAD = 18, OV = 8;
-    const T = topHeight(H), TOP = layout.top, BOT = layout.bottom, N = BOT.length;
+    const TOP = layout.top, BOT = layout.bottom, N = BOT.length;
+    const T = TOP ? topHeight(H) : 0;              // yuqori qatorsiz fasonlarda 0
+    const YB = TOP ? T + B / 2 : F;                // pastki qator boshlanishi
 
     // PW×PH o'lchamli ota-elementga nisbatan foizlarda joylash
     const pos = (x, y, w, h, PW, PH) => `left:${x / PW * 100}%;top:${y / PH * 100}%;width:${w / PW * 100}%;height:${h / PH * 100}%;`;
@@ -411,9 +405,9 @@
 
     // Tashqi rama (4 ta 45° bo'lak) va impostlar (T-simon o'rta ulanishlar)
     const framePieces = [...miterRect(0, 0, W, H, F)];
-    framePieces.push({ s: 'ih', x: F, y: T - B / 2, w: W - 2 * F, h: B });
+    if (TOP) framePieces.push({ s: 'ih', x: F, y: T - B / 2, w: W - 2 * F, h: B });
     for (let i = 1; i < TOP; i++) { const cx = (W * i) / TOP; framePieces.push({ s: 'iv', x: cx - B / 2, y: F, w: B, h: T - B / 2 - F }); }
-    for (let i = 1; i < N; i++) { const cx = (W * i) / N; framePieces.push({ s: 'iv', x: cx - B / 2, y: T + B / 2, w: B, h: H - F - T - B / 2 }); }
+    for (let i = 1; i < N; i++) { const cx = (W * i) / N; framePieces.push({ s: 'iv', x: cx - B / 2, y: YB, w: B, h: H - F - YB }); }
     framePieces.forEach(p => { html += pieceHtml(p, W, H); });
 
     // Qotirilgan oyna: shtapik (45°) + shisha
@@ -449,7 +443,7 @@
     for (let i = 0; i < N; i++) {
       const x0 = i === 0 ? F : (W * i) / N + B / 2;
       const x1 = i === N - 1 ? W - F : (W * (i + 1)) / N - B / 2;
-      const y0 = T + B / 2, h = H - F - y0;
+      const y0 = YB, h = H - F - y0;
       if (BOT[i] === 'F') fixed(x0, y0, x1 - x0, h);
       else sash(x0, y0, x1 - x0, h, BOT[i]);
     }
@@ -496,6 +490,24 @@
       heights: range(1300, 2000), widths: range(1200, 2000), H: 1300, W: 1200,
       variants: [{ name: '1 tabaqa ochiladi', layout: LAYOUTS.i5a }, { name: '2 tabaqa ochiladi', layout: LAYOUTS.i5b }],
     },
+    {
+      id: 't3', tag: 'Standard T', title: "3 ko'z rom (T fason)",
+      desc: "Yuqorida 1 ta qotirilgan ko'z, pastda qotirilgan oyna va ochiladigan tabaqa. EVROPEN 6000S profili.",
+      heights: range(1300, 1800), widths: range(800, 1300), H: 1500, W: 1000,
+      variants: [{ name: "O'ngga ochiladi", layout: LAYOUTS.t3r }, { name: 'Chapga ochiladi', layout: LAYOUTS.t3l }],
+    },
+    {
+      id: 'i2', tag: 'Minimalist I', title: "2 ko'z rom (I fason)",
+      desc: "Yuqori qatorsiz, 2 ta teng ko'z: qotirilgan oyna va ochiladigan tabaqa. Kichik xonalar va oshxonalar uchun.",
+      heights: range(1000, 1600), widths: range(800, 1200), H: 1500, W: 800,
+      variants: [{ name: "O'ngga ochiladi", layout: LAYOUTS.i2r }, { name: 'Chapga ochiladi', layout: LAYOUTS.i2l }],
+    },
+    {
+      id: 'h3', tag: 'Hitech (W)', title: "3 ko'z rom (Hitech)",
+      desc: "Yuqori qatorsiz, 3 ta teng ko'z: o'rtada bitta yoki chetlarda ikkita ochiladigan tabaqa. EVROPEN 6000S profili.",
+      heights: range(1200, 1800), widths: range(1200, 1800), H: 1300, W: 1300,
+      variants: [{ name: "1 tabaqa · o'ngga", layout: LAYOUTS.h3r }, { name: '1 tabaqa · chapga', layout: LAYOUTS.h3l }, { name: '2 tabaqa', layout: LAYOUTS.h3b }],
+    },
   ];
   const m = v => (v / 1000).toFixed(v % 100 ? 2 : 1) + ' m';
   const money = v => (Math.round(v * 100) / 100).toLocaleString('en-US', { maximumFractionDigits: 2 }).replace(/,/g, ' ') + ' $';
@@ -528,7 +540,8 @@
         <div class="dim-w"><span class="dw"></span></div>
         <div class="top-note"></div>
         <div class="dwg-actions">
-          <button class="mini-btn b-open">Tabaqalarni ochib ko'rish</button>
+          <button class="mini-btn b-open">↔ Ochish</button>
+          <button class="mini-btn b-tilt">⤵ Qiya ochish</button>
           <button class="mini-btn b-film">🎨 Rangni ko'rish</button>
         </div>
       </div>
@@ -570,7 +583,7 @@
       renderWindow(win, st.W, st.H, st.color, P.variants[st.v].layout);
       $('.dw').textContent = st.W + ' mm';
       $('.dh').textContent = st.H + ' mm';
-      $('.top-note').textContent = `Yuqori ko'zlar balandligi: ${topHeight(st.H)} mm`;
+      $('.top-note').textContent = P.variants[st.v].layout.top ? `Yuqori ko'zlar balandligi: ${topHeight(st.H)} mm` : '';
       // Chizma kengligi o'lchamga mos (eng katta eni = to'liq kenglik)
       const ratio = st.W / maxW;
       $('.win-box').style.flex = 'none';
@@ -588,13 +601,23 @@
 
     $('.q-m').addEventListener('click', () => { st.qty = Math.max(1, st.qty - 1); update(); });
     $('.q-p').addEventListener('click', () => { st.qty = Math.min(999, st.qty + 1); update(); });
-    const toggleOpen = () => {
-      const open = !win.classList.contains('open');
-      win.classList.toggle('open', open);
-      bOpen.textContent = open ? 'Tabaqalarni yopish' : "Tabaqalarni ochib ko'rish";
+    // Ochilish rejimi: null — yopiq, 'turn' — yon tomonga, 'tilt' — tepadan qiya
+    const bTilt = $('.b-tilt');
+    let mode = null;
+    const setMode = m => {
+      const apply = () => {
+        if (m === 'tilt') win.dataset.m = 'tilt'; else delete win.dataset.m;
+        win.classList.toggle('open', !!m);
+        mode = m;
+        bOpen.textContent = m === 'turn' ? '↔ Yopish' : '↔ Ochish';
+        bTilt.textContent = m === 'tilt' ? '⤵ Yopish' : '⤵ Qiya ochish';
+      };
+      // boshqa rejimga o'tishda tabaqa avval yopiladi
+      if (mode && m && mode !== m) { win.classList.remove('open'); mode = null; setTimeout(apply, 900); } else apply();
     };
-    bOpen.addEventListener('click', toggleOpen);
-    win.addEventListener('click', toggleOpen);
+    bOpen.addEventListener('click', () => setMode(mode === 'turn' ? null : 'turn'));
+    bTilt.addEventListener('click', () => setMode(mode === 'tilt' ? null : 'tilt'));
+    win.addEventListener('click', () => setMode(mode === null ? 'turn' : mode === 'turn' ? 'tilt' : null));
     bFilm.addEventListener('click', () => setFilm(win, bFilm, win.classList.contains('nofilm')));
     $('.r-o').addEventListener('click', () => {
       const p = calc(), vn = P.variants[st.v].name;
