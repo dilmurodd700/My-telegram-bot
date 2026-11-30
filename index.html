@@ -167,15 +167,18 @@
   .win .reb { position: absolute; z-index: 1; pointer-events: none;
     box-shadow: inset 0 0 0 calc(var(--mm) * 6) #1b1f25, inset 0 0 0 calc(var(--mm) * 9) rgba(0,0,0,.25), inset 0 0 calc(var(--mm) * 40) rgba(0,0,0,.3); }
   /* Dastak: yopiq — pastga, ochiq — gorizontal (tabaqa ochilishidan oldin buriladi) */
-  .win .hl { transform-origin: 50% 6%; transition: transform .45s ease 1.55s; }
+  /* Furnitura tabaqa yuzasidan biroz oldinda (translateZ): Safari/Telegram'da 3D aylanishda
+     plyonka va profil bilan bir tekislikda "talashib" lipillamasligi uchun */
+  .win .sash .hb, .win .sash .hg { transform: translateZ(1px); }
+  .win .hl { transform-origin: 50% 6%; transform: translateZ(2px) rotate(0deg); transition: transform .35s ease 1.15s; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
   .win.open .hl { transition-delay: 0s; }
-  .win.open:not([data-m="tilt"]) .sash.l .hl { transform: rotate(90deg); }
-  .win.open:not([data-m="tilt"]) .sash.r .hl { transform: rotate(-90deg); }
+  .win.open:not([data-m="tilt"]) .sash.l .hl { transform: translateZ(2px) rotate(90deg); }
+  .win.open:not([data-m="tilt"]) .sash.r .hl { transform: translateZ(2px) rotate(-90deg); }
   /* Tepadan qiya ochish (povorotno-otkidnoy): dastak tepaga, tabaqa pastki loplar atrofida xonaga egiladi */
   .win[data-m="tilt"] .sash.l, .win[data-m="tilt"] .sash.r { transform-origin: 50% 100%; }
   .win.open[data-m="tilt"] .sash { transform: rotateX(-17deg); }
-  .win.open[data-m="tilt"] .sash.l .hl { transform: rotate(180deg); }
-  .win.open[data-m="tilt"] .sash.r .hl { transform: rotate(-180deg); }
+  .win.open[data-m="tilt"] .sash.l .hl { transform: translateZ(2px) rotate(180deg); }
+  .win.open[data-m="tilt"] .sash.r .hl { transform: translateZ(2px) rotate(-180deg); }
   /* tabaqaning yuqori qirrasi — qiya ochilganda ko'rinadi */
   .win .stop {
     position: absolute; left: 0; width: 100%; bottom: 100%; height: calc(var(--mm) * 70);
@@ -869,7 +872,7 @@
     "📍 Toshkent viloyati, Zangiota tumani, Eshonguzar": "📍 Ташкентская область, Зангиатинский район, Эшонгузар",
     "🕘 Ish vaqti: 09:00 – 18:00": "🕘 Время работы: 09:00 – 18:00",
     "EVROPEN. Barcha huquqlar himoyalangan.": "EVROPEN. Все права защищены.",
-    "Buyurtma berish uchun katalogni bot pastidagi «📋 Katalog» tugmasi orqali oching yoki qo'ng'iroq qiling: +998 33 073 00 03": "Чтобы заказать, откройте каталог кнопкой «📋 Katalog» внизу бота или позвоните: +998 33 073 00 03",
+    "Buyurtma berish uchun saytni bot pastidagi «🌐 Sayt» tugmasi orqali oching yoki qo'ng'iroq qiling: +998 33 073 00 03": "Чтобы заказать, откройте сайт кнопкой «🌐 Sayt» внизу бота или позвоните: +998 33 073 00 03",
     "Boshqa o'lcham (mm)": "Свой размер (мм)",
     "Standart o'lchamlar": "Стандартные размеры",
     "Optom — {p}% chegirma": "Опт — скидка {p}%",
@@ -2184,7 +2187,7 @@
     if (tg && tg.initData) {
       try { tg.sendData(JSON.stringify(data)); return true; } catch (e) {}
     }
-    toast("Buyurtma berish uchun katalogni bot pastidagi «📋 Katalog» tugmasi orqali oching yoki qo'ng'iroq qiling: +998 33 073 00 03");
+    toast("Buyurtma berish uchun saytni bot pastidagi «🌐 Sayt» tugmasi orqali oching yoki qo'ng'iroq qiling: +998 33 073 00 03");
   }
   document.querySelectorAll('.order-simple').forEach(b =>
     b.addEventListener('click', () => send({ fason: b.getAttribute('data-title') }))
