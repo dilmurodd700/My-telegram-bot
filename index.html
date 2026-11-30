@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>EVROPEN — Plastik romlar katalogi</title>
+<title>Romchi — Plastik romlar</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -214,7 +214,7 @@
   /* lop bo'g'ini (ikki qism orasidagi chiziq) */
   .win .hg::after { content: ''; position: absolute; left: 0; right: 0; top: 48%; height: calc(var(--mm) * 2); background: rgba(0,0,0,.28); }
 
-  /* EVROPEN himoya plyonkasi — romning yuqori 1/3 qismidagi profillarda */
+  /* (himoya plyonkasi olib tashlangan; .film qoidalari zararsiz qoldirildi) */
   .win .film { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; transition: opacity .8s ease; }
   .win.nofilm .film { opacity: 0; }
   .win .sash .film { z-index: 3; }
@@ -544,7 +544,7 @@
 <body>
 
 <header>
-  <a href="#tomosha" class="logo">EVROPEN</a>
+  <a href="#tomosha" class="logo">ROMCHI</a>
   <nav id="nav"><a href="#tomosha">Tomosha</a><a href="#sinov">Shovqin</a><a href="#uyda">Uyingizda</a><a href="#test">Test</a><a href="#fasonlar">Fasonlar</a><a href="#ranglar">Ranglar</a><a href="#ishlar">Ishlar</a><a href="#olchov">O'lchov</a><a href="#aloqa">Aloqa</a></nav>
   <button class="lang" id="langBtn">RU</button>
 </header>
@@ -553,17 +553,16 @@
 <section class="hero" id="tomosha">
   <div>
     <h1>Derazangizdan<br>dunyoga qarang</h1>
-    <p>EVROPEN 6000S — issiqlikni saqlaydi, shovqinni to'sadi va manzarani ochib beradi.</p>
+    <p>Romchi romlari — issiqlikni saqlaydi, shovqinni to'sadi va manzarani ochib beradi.</p>
   </div>
   <div class="room">
     <div class="reveal"><div id="heroWin"></div></div>
     <div class="sill"></div>
   </div>
-  <div class="hero-caption">Toza havo · keng manzara · EVROPEN</div>
+  <div class="hero-caption">Toza havo · keng manzara · Romchi</div>
   <div class="hero-btns">
     <button class="btn" id="heroToggle">Romni ochish</button>
     <button class="btn" id="heroTilt">⤵ Qiya ochish</button>
-    <button class="btn btn-ghost" id="heroFilm">🎨 Rangni ko'rish</button>
   </div>
   <div class="season">
     <div class="chips" id="seasons"></div>
@@ -598,7 +597,7 @@
 <!-- ================= UYINGIZDA KO'RING ================= -->
 <section class="block" id="uyda">
   <h2 class="block-title">Uyingizda ko'ring</h2>
-  <p class="block-sub">Uyingiz yoki xonangiz rasmini oling — EVROPEN romini joyiga qo'yib ko'ring</p>
+  <p class="block-sub">Uyingiz yoki xonangiz rasmini oling — Romchi romini joyiga qo'yib ko'ring</p>
   <div class="product">
     <div class="ar-stage" id="arStage">
       <img id="arImg" alt="">
@@ -636,7 +635,7 @@
 <!-- ================= RANG NAMUNALARI ================= -->
 <section class="block" id="ranglar">
   <h2 class="block-title" data-t>Rang namunalari</h2>
-  <p class="block-sub" data-t>EVROPEN 6000S profilining 4 xil rangi — yaqindan ko'ring</p>
+  <p class="block-sub" data-t>Profilning 4 xil rangi — yaqindan ko'ring</p>
   <div class="sw-grid" id="swGrid"></div>
 </section>
 
@@ -667,11 +666,11 @@
 
 <!-- ================= ALOQA ================= -->
 <footer id="aloqa">
-  <span class="logo">EVROPEN</span>
+  <span class="logo">ROMCHI</span>
   <p>📞 <a href="tel:+998330730003">+998 33 073 00 03</a></p>
   <p>📍 Toshkent viloyati, Zangiota tumani, Eshonguzar</p>
   <p>🕘 Ish vaqti: 09:00 – 18:00</p>
-  <p class="copy">&copy; <span id="yil">2026</span> EVROPEN. Barcha huquqlar himoyalangan.</p>
+  <p class="copy">&copy; <span id="yil">2026</span> Romchi. Barcha huquqlar himoyalangan.</p>
 </footer>
 
 <div class="toast" id="toast"></div>
@@ -706,13 +705,11 @@
     "Aloqa": "Контакты",
     "Derazangizdan": "Смотрите на мир",
     "dunyoga qarang": "через ваше окно",
-    "EVROPEN 6000S — issiqlikni saqlaydi, shovqinni to'sadi va manzarani ochib beradi.": "EVROPEN 6000S — сохраняет тепло, защищает от шума и открывает вид.",
-    "Toza havo · keng manzara · EVROPEN": "Свежий воздух · широкий вид · EVROPEN",
+    "Romchi romlari — issiqlikni saqlaydi, shovqinni to'sadi va manzarani ochib beradi.": "Окна Romchi — сохраняют тепло, защищают от шума и открывают вид.",
+    "Toza havo · keng manzara · Romchi": "Свежий воздух · широкий вид · Romchi",
     "Romni ochish": "Открыть окно",
     "Romni yopish": "Закрыть окно",
     "⤵ Qiya ochish": "⤵ Откинуть",
-    "🎨 Rangni ko'rish": "🎨 Увидеть цвет",
-    "🏷 EVROPEN plyonkasi": "🏷 Плёнка EVROPEN",
     "🌡 Tashqarida": "🌡 Снаружи",
     "🏠 Uyingizda": "🏠 У вас дома",
     "☀️ Kun": "☀️ День",
@@ -738,9 +735,9 @@
     "Rom ochiq. Ovozni yoqib, keyin yopib ko'ring.": "Окно открыто. Включите звук, затем закройте окно.",
     "Rom yopiq. Ovozni yoqing va romni ochib ko'ring.": "Окно закрыто. Включите звук и откройте окно.",
     "Rom ochiq — ko'cha shovqini to'g'ridan-to'g'ri xonangizda.": "Окно открыто — уличный шум прямо в комнате.",
-    "EVROPEN 6000S yopiq — shovqin bo'g'iladi, uyda tinchlik.": "EVROPEN 6000S закрыто — шум заглушён, дома тишина.",
+    "Rom yopiq — shovqin bo'g'iladi, uyda tinchlik.": "Окно закрыто — шум заглушён, дома тишина.",
     "Uyingizda ko'ring": "Примерьте у себя дома",
-    "Uyingiz yoki xonangiz rasmini oling — EVROPEN romini joyiga qo'yib ko'ring": "Сфотографируйте дом или комнату — примерьте окно EVROPEN на месте",
+    "Uyingiz yoki xonangiz rasmini oling — Romchi romini joyiga qo'yib ko'ring": "Сфотографируйте дом или комнату — примерьте окно Romchi на месте",
     "Namuna devor · o'z rasmingizni yuklang 👇": "Пример стены · загрузите своё фото 👇",
     "📷 Rasm olish / yuklash": "📷 Сделать / загрузить фото",
     "Fason": "Модель",
@@ -797,23 +794,23 @@
     "Barcha tabaqalar 2 xil ochiladi: ↔ yon tomonga va ⤵ tepadan qiya": "Все створки открываются 2 способами: ↔ поворот и ⤵ откидывание сверху",
     "Premium balkon": "Премиум балкон",
     "7 ko'z rom (Balkon)": "Окно 7 створок (Балкон)",
-    "Yuqorida 3 ta qotirilgan ko'z, pastda 2 ta ochiladigan tabaqa va 2 ta katta qotirilgan oyna. EVROPEN 6000S profili.": "Сверху 3 глухие створки, снизу 2 открывающиеся створки и 2 больших глухих стекла. Профиль EVROPEN 6000S.",
+    "Yuqorida 3 ta qotirilgan ko'z, pastda 2 ta ochiladigan tabaqa va 2 ta katta qotirilgan oyna.": "Сверху 3 глухие створки, снизу 2 открывающиеся створки и 2 больших глухих стекла.",
     "Klassik Italyan": "Классическое итальянское",
     "5 ko'z rom (Italyan)": "Окно 5 створок (Итальянское)",
-    "Yuqorida 2 ta qotirilgan ko'z, pastda 3 ta ko'z — bitta yoki ikkita ochiladigan tabaqa bilan. EVROPEN 6000S profili.": "Сверху 2 глухие створки, снизу 3 створки — с одной или двумя открывающимися. Профиль EVROPEN 6000S.",
+    "Yuqorida 2 ta qotirilgan ko'z, pastda 3 ta ko'z — bitta yoki ikkita ochiladigan tabaqa bilan.": "Сверху 2 глухие створки, снизу 3 створки — с одной или двумя открывающимися.",
     "1 tabaqa ochiladi": "1 створка открывается",
     "2 tabaqa ochiladi": "2 створки открываются",
     "Standard T": "Стандарт T",
     "3 ko'z rom (T fason)": "Окно 3 створки (T)",
-    "Yuqorida 1 ta qotirilgan ko'z, pastda qotirilgan oyna va ochiladigan tabaqa. Klassik va ixcham xonadonlar uchun. EVROPEN 6000S profili.": "Сверху 1 глухая створка, снизу глухое стекло и открывающаяся створка. Для классических и компактных квартир. Профиль EVROPEN 6000S.",
+    "Yuqorida 1 ta qotirilgan ko'z, pastda qotirilgan oyna va ochiladigan tabaqa. Klassik va ixcham xonadonlar uchun.": "Сверху 1 глухая створка, снизу глухое стекло и открывающаяся створка. Для классических и компактных квартир.",
     "O'ngga ochiladi": "Открывается вправо",
     "Chapga ochiladi": "Открывается влево",
     "Minimalist I": "Минимализм I",
     "2 ko'z rom (I fason)": "Окно 2 створки (I)",
-    "Bitta qotirilgan oyna va bitta ochiladigan tabaqa — oddiy va mukammal shakl. Kichik xonalar va oshxonalar uchun ideal. EVROPEN 6000S profili.": "Одно глухое стекло и одна открывающаяся створка — простая и совершенная форма. Идеально для небольших комнат и кухонь. Профиль EVROPEN 6000S.",
+    "Bitta qotirilgan oyna va bitta ochiladigan tabaqa — oddiy va mukammal shakl. Kichik xonalar va oshxonalar uchun ideal.": "Одно глухое стекло и одна открывающаяся створка — простая и совершенная форма. Идеально для небольших комнат и кухонь.",
     "Futuristik": "Футуристик",
     "3 ko'z rom (Hitech)": "Окно 3 створки (Hitech)",
-    "Uchta teng ko'z, yuqori qatorsiz — zamonaviy va minimalistik dizayn. O'rtada bitta yoki chetlarda ikkita ochiladigan tabaqa. EVROPEN 6000S profili.": "Три равные створки без верхнего ряда — современный минималистичный дизайн. Одна открывающаяся створка в центре или две по краям. Профиль EVROPEN 6000S.",
+    "Uchta teng ko'z, yuqori qatorsiz — zamonaviy va minimalistik dizayn. O'rtada bitta yoki chetlarda ikkita ochiladigan tabaqa.": "Три равные створки без верхнего ряда — современный минималистичный дизайн. Одна открывающаяся створка в центре или две по краям.",
     "1 tabaqa · o'ngga": "1 створка · вправо",
     "1 tabaqa · chapga": "1 створка · влево",
     "2 tabaqa": "2 створки",
@@ -848,7 +845,7 @@
     "Buyurtmani yuborish": "Отправить заказ",
     "Savatni tozalash": "Очистить корзину",
     "Rang namunalari": "Образцы цветов",
-    "EVROPEN 6000S profilining 4 xil rangi — yaqindan ko'ring": "4 цвета профиля EVROPEN 6000S — посмотрите вблизи",
+    "Profilning 4 xil rangi — yaqindan ko'ring": "4 цвета профиля — посмотрите вблизи",
     "Bosh romda ko'rish": "Показать на главном окне",
     "Bizning ishlar": "Наши работы",
     "O'rnatilgan romlarimizning haqiqiy rasmlari": "Реальные фото установленных нами окон",
@@ -871,7 +868,7 @@
     "Arizangiz qabul qilindi! Tez orada siz bilan bog'lanamiz.": "Заявка принята! Скоро мы с вами свяжемся.",
     "📍 Toshkent viloyati, Zangiota tumani, Eshonguzar": "📍 Ташкентская область, Зангиатинский район, Эшонгузар",
     "🕘 Ish vaqti: 09:00 – 18:00": "🕘 Время работы: 09:00 – 18:00",
-    "EVROPEN. Barcha huquqlar himoyalangan.": "EVROPEN. Все права защищены.",
+    "Romchi. Barcha huquqlar himoyalangan.": "Romchi. Все права защищены.",
     "Buyurtma berish uchun saytni bot pastidagi «🌐 Sayt» tugmasi orqali oching yoki qo'ng'iroq qiling: +998 33 073 00 03": "Чтобы заказать, откройте сайт кнопкой «🌐 Sayt» внизу бота или позвоните: +998 33 073 00 03",
     "Boshqa o'lcham (mm)": "Свой размер (мм)",
     "Standart o'lchamlar": "Стандартные размеры",
@@ -902,7 +899,7 @@
     LANG = saved || (tgl === 'ru' ? 'ru' : 'uz');
   } catch (e) {}
   const t = s => (LANG === 'ru' && RU[s]) || s;
-  if (LANG === 'ru') { document.documentElement.lang = 'ru'; document.title = 'EVROPEN — Каталог пластиковых окон'; }
+  if (LANG === 'ru') { document.documentElement.lang = 'ru'; document.title = 'Romchi — Пластиковые окна'; }
   // Sahifadagi matnlar: tayyor matnlar va keyin chiziladigan hamma narsa avtomatik tarjima qilinadi
   const trNode = n => { const v = n.nodeValue, k = v.trim(); if (k && RU[k]) n.nodeValue = v.replace(k, RU[k]); };
   const trTree = root => {
@@ -1104,50 +1101,6 @@
   </svg>`;
   const SCENE = sceneFor(345);
 
-  // ---------------- EVROPEN himoya plyonkasi (rasm va videodagidek) ----------------
-  function filmTile(mode) {
-    // Rasm va videodagi plyonka: ko'k blokda logotip + «Evro pen 6000S», oq blokda matn, QR-kod va Yevropa yulduzlari.
-    // Telefonda profil ~10–14 px bo'lgani uchun hamma element yirik va aniq geometriyada chiziladi.
-    const W = 360, Hh = 60, blue = '#2626c9';
-    const bits = '101101110011010111001101011100111010110101';
-    let qr = '';
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
-      const corner = (i < 2 && j < 2) || (i < 2 && j > 3) || (i > 3 && j < 2);
-      if (corner || bits[(i * 7 + j) % bits.length] === '1') qr += `<rect x='${276 + j * 5}' y='${15 + i * 5}' width='5' height='5'/>`;
-    }
-    let stars = '';
-    for (let k = 0; k < 12; k++) {
-      const a = (k * Math.PI) / 6, cx = 336 + 14 * Math.cos(a), cy = 30 + 14 * Math.sin(a);
-      let pts = '';
-      for (let q = 0; q < 10; q++) {
-        const r = q % 2 ? 1.2 : 2.9, b = -Math.PI / 2 + (q * Math.PI) / 5;
-        pts += `${(cx + r * Math.cos(b)).toFixed(2)},${(cy + r * Math.sin(b)).toFixed(2)} `;
-      }
-      stars += `<polygon points='${pts.trim()}'/>`;
-    }
-    const inner = `
-      <rect width='${W}' height='${Hh}' fill='#f7f9fd'/>
-      <rect width='238' height='${Hh}' fill='${blue}'/>
-      <g fill='#fff'>
-        <path d='M7 23 L21 12 L35 23 Z'/><rect x='9.5' y='25' width='5' height='18'/><rect x='18.5' y='25' width='5' height='18'/><rect x='27.5' y='25' width='5' height='18'/><rect x='7' y='45' width='28' height='4'/>
-        <text x='41' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='33' letter-spacing='-.4'>Evro pen</text>
-        <text x='186' y='43' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='15'>6000S</text>
-      </g>
-      <g fill='${blue}'>
-        <rect x='246' y='16' width='22' height='3'/><rect x='246' y='23' width='18' height='3'/><rect x='246' y='30' width='22' height='3'/><rect x='246' y='37' width='15' height='3'/><rect x='246' y='44' width='20' height='3'/>
-        <g shape-rendering='crispEdges'>${qr}</g>
-        ${stars}
-      </g>`;
-    const svg = mode === 'v'
-      ? `<svg xmlns='http://www.w3.org/2000/svg' width='${Hh}' height='${W}' viewBox='0 0 ${Hh} ${W}'><g transform='translate(0 ${W}) rotate(-90)'>${inner}</g></svg>`
-      : mode === 'b'   // pastki ramada yozuv teskari (rasmlardagidek)
-      ? `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${Hh}' viewBox='0 0 ${W} ${Hh}'><g transform='rotate(180 ${W / 2} ${Hh / 2})'>${inner}</g></svg>`
-      : `<svg xmlns='http://www.w3.org/2000/svg' width='${W}' height='${Hh}' viewBox='0 0 ${W} ${Hh}'>${inner}</svg>`;
-    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
-  }
-  document.documentElement.style.setProperty('--film-h', filmTile('h'));
-  document.documentElement.style.setProperty('--film-v', filmTile('v'));
-  document.documentElement.style.setProperty('--film-b', filmTile('b'));
 
   // ---------------- Fason sxemalari ----------------
   // T — yuqori qator balandligi (mm), top — yuqoridagi qotirilgan ko'zlar soni,
@@ -1239,18 +1192,7 @@
     ];
     const pieceHtml = (p, PW, PH, extra = '') =>
       `<div class="pc ${p.s}${extra}" style="${pos(p.x, p.y, p.w, p.h, PW, PH)}${p.clip ? 'clip-path:' + p.clip + ';' : ''}"></div>`;
-    // EVROPEN plyonkasi: rama, impost va tabaqa profillarining hammasida (shtapiksiz)
-    const filmHtml = (pieces, PW, PH) => {
-      let f = `<div class="film">`;
-      pieces.forEach(p => {
-        const cls = p.s === 'b' ? 'fb' : (p.s === 't' || p.s === 'ih') ? 'fh' : 'fv';
-        const off = n => `calc(var(--mm) * ${n})`;
-        const bp = p.s === 't' ? `${off(p.h)} 0` : p.s === 'b' ? `right ${off(p.h)} top 0`
-                 : p.s === 'l' || p.s === 'r' ? `0 ${off(p.w)}` : '0 0';
-        f += `<div class="fp ${cls}" style="${pos(p.x, p.y, p.w, p.h, PW, PH)}background-position:${bp};${p.clip ? 'clip-path:' + p.clip + ';' : ''}"></div>`;
-      });
-      return f + '</div>';
-    };
+    const filmHtml = () => '';   // himoya plyonkasi olib tashlangan
     // Aniq vektor konturlar: profil qirralari va 45° payvand chiziqlari
     const poly = p => {
       const { x, y, w, h } = p;
@@ -1340,7 +1282,6 @@
       else sash(x0, y0, x1 - x0, h, BOT[i]);
     }
 
-    // Rama va impostlardagi plyonka
     html += filmHtml(framePieces, W, H);
     html += edgesHtml(framePieces, frameBeads, W, H);
     // telebashnya: shu romning eng keng qotirilgan oynasi markazida ko'rinsin
@@ -1429,44 +1370,40 @@
   document.getElementById('seasons').addEventListener('click', () => { seasonAuto = false; });
   setInterval(() => { if (seasonAuto && document.body.dataset.s !== timeSeason()) setSeason(timeSeason(), true); }, 60000);
 
-  // ---------------- "Rangni ko'rish": plyonkani olib tashlash / qaytarish ----------------
-  function setFilm(win, btn, on) {
-    win.classList.toggle('nofilm', !on);
-    btn.textContent = on ? "🎨 Rangni ko'rish" : '🏷 EVROPEN plyonkasi';
-  }
-  const heroFilmBtn = document.getElementById('heroFilm');
-  heroFilmBtn.addEventListener('click', () => setFilm(heroWin, heroFilmBtn, heroWin.classList.contains('nofilm')));
+  // Himoya plyonkasi olib tashlangan — romlar doim toza profil bilan
+  function setFilm(win) { win.classList.add('nofilm'); }
+  const heroFilmBtn = null;
 
   // ---------------- Katalog: konfiguratorli fasonlar ----------------
   const range = (a, b) => { const r = []; for (let v = a; v <= b; v += 100) r.push(v); return r; };
   const PRODUCTS = [
     {
       id: 'b7', tag: 'Premium balkon', title: "7 ko'z rom (Balkon)",
-      desc: "Yuqorida 3 ta qotirilgan ko'z, pastda 2 ta ochiladigan tabaqa va 2 ta katta qotirilgan oyna. EVROPEN 6000S profili.",
+      desc: "Yuqorida 3 ta qotirilgan ko'z, pastda 2 ta ochiladigan tabaqa va 2 ta katta qotirilgan oyna.",
       heights: range(1400, 2000), widths: range(1800, 2000), H: 1500, W: 2000,
       variants: [{ name: '', layout: LAYOUTS.b7 }],
     },
     {
       id: 'i5', tag: 'Klassik Italyan', title: "5 ko'z rom (Italyan)",
-      desc: "Yuqorida 2 ta qotirilgan ko'z, pastda 3 ta ko'z — bitta yoki ikkita ochiladigan tabaqa bilan. EVROPEN 6000S profili.",
+      desc: "Yuqorida 2 ta qotirilgan ko'z, pastda 3 ta ko'z — bitta yoki ikkita ochiladigan tabaqa bilan.",
       heights: range(1300, 2000), widths: range(1200, 2000), H: 1300, W: 1200,
       variants: [{ name: '1 tabaqa ochiladi', layout: LAYOUTS.i5a }, { name: '2 tabaqa ochiladi', layout: LAYOUTS.i5b }],
     },
     {
       id: 't3', tag: 'Standard T', title: "3 ko'z rom (T fason)",
-      desc: "Yuqorida 1 ta qotirilgan ko'z, pastda qotirilgan oyna va ochiladigan tabaqa. Klassik va ixcham xonadonlar uchun. EVROPEN 6000S profili.",
+      desc: "Yuqorida 1 ta qotirilgan ko'z, pastda qotirilgan oyna va ochiladigan tabaqa. Klassik va ixcham xonadonlar uchun.",
       heights: range(1300, 1800), widths: range(800, 1300), H: 1300, W: 1100,
       variants: [{ name: "O'ngga ochiladi", layout: LAYOUTS.t3r }, { name: 'Chapga ochiladi', layout: LAYOUTS.t3l }],
     },
     {
       id: 'i2', tag: 'Minimalist I', title: "2 ko'z rom (I fason)",
-      desc: "Bitta qotirilgan oyna va bitta ochiladigan tabaqa — oddiy va mukammal shakl. Kichik xonalar va oshxonalar uchun ideal. EVROPEN 6000S profili.",
+      desc: "Bitta qotirilgan oyna va bitta ochiladigan tabaqa — oddiy va mukammal shakl. Kichik xonalar va oshxonalar uchun ideal.",
       heights: range(1000, 1600), widths: range(800, 1200), H: 1500, W: 800,
       variants: [{ name: "O'ngga ochiladi", layout: LAYOUTS.i2r }, { name: 'Chapga ochiladi', layout: LAYOUTS.i2l }],
     },
     {
       id: 'h3', tag: 'Hitech (W)', title: "3 ko'z rom (Hitech)",
-      desc: "Uchta teng ko'z, yuqori qatorsiz — zamonaviy va minimalistik dizayn. O'rtada bitta yoki chetlarda ikkita ochiladigan tabaqa. EVROPEN 6000S profili.",
+      desc: "Uchta teng ko'z, yuqori qatorsiz — zamonaviy va minimalistik dizayn. O'rtada bitta yoki chetlarda ikkita ochiladigan tabaqa.",
       heights: range(1200, 1800), widths: range(1200, 1800), H: 1300, W: 1300,
       variants: [{ name: "1 tabaqa · o'ngga", layout: LAYOUTS.h3r }, { name: '1 tabaqa · chapga', layout: LAYOUTS.h3l }, { name: '2 tabaqa', layout: LAYOUTS.h3b }],
     },
@@ -1518,7 +1455,6 @@
         <div class="dwg-actions">
           <button class="mini-btn b-open">↔ Ochish</button>
           <button class="mini-btn b-tilt">⤵ Qiya ochish</button>
-          <button class="mini-btn b-film">🎨 Rangni ko'rish</button>
         </div>
       </div>
       ${P.variants.length > 1 ? `<div class="opt"><label>Ochilishi</label><div class="chips o-v"></div></div>` : ''}
@@ -1553,7 +1489,7 @@
       </div>`;
     document.getElementById('products').appendChild(card);
     const $ = sel => card.querySelector(sel);
-    const win = $('.cw'), bOpen = $('.b-open'), bFilm = $('.b-film');
+    const win = $('.cw'), bOpen = $('.b-open'), bFilm = null;
     const maxW = Math.max(...P.widths);
 
     const calc = () => {
@@ -1613,7 +1549,7 @@
       chipRow($('.o-w'), P.widths, v => !st.custom && st.W === v, m, v => { st.W = v; setCustom(false); update(); });
       chipRow($('.o-c'), Object.keys(COLORS), v => st.color === v,
         v => `<span class="sw" style="background:${COLORS[v].sw}"></span>${COLORS[v].name}`,
-        v => { st.color = v; setFilm(win, bFilm, false); update(); });  // rang tanlanganda plyonka olinadi
+        v => { st.color = v; setFilm(win, bFilm, false); update(); });
       renderWindow(win, st.W, st.H, st.color, P.variants[st.v].layout);
       $('.dw').textContent = st.W + ' mm';
       $('.dh').textContent = st.H + ' mm';
@@ -1668,7 +1604,6 @@
     bOpen.addEventListener('click', () => setMode(winState(win) === 'turn' ? 'closed' : 'turn'));
     bTilt.addEventListener('click', () => setMode(winState(win) === 'tilt' ? 'closed' : 'tilt'));
     win.addEventListener('click', () => setMode(nextMode(win)));
-    bFilm.addEventListener('click', () => setFilm(win, bFilm, win.classList.contains('nofilm')));
     $('.r-o').addEventListener('click', () => {
       const p = calc(), vn = P.variants[st.v].name;
       send({
@@ -1763,7 +1698,7 @@
     }
     nzMsg.textContent = !nz.on ? (open ? "Rom ochiq. Ovozni yoqib, keyin yopib ko'ring." : "Rom yopiq. Ovozni yoqing va romni ochib ko'ring.")
       : open ? "Rom ochiq — ko'cha shovqini to'g'ridan-to'g'ri xonangizda."
-      : "EVROPEN 6000S yopiq — shovqin bo'g'iladi, uyda tinchlik.";
+      : "Rom yopiq — shovqin bo'g'iladi, uyda tinchlik.";
   }
   function nzToggle() {
     if (!nz.ctx) nzBuild();
